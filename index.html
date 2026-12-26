@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="태풍이 지나간 외딴 섬 기상관측소의 살인사건을 푸는 three.js 머더 미스터리 보드게임">
 <title>자정의 기압계</title>
+<meta name="claude:search" content="태풍이 지나간 외딴 섬 기상관측소를 무대로 한 한글 머더 미스터리 보드게임. 4~6인이 용의자를 맡아 비밀과 목표를 품고 토론하는 역할극과, 1~4인이 조사관이 되어 푸는 수사 모드가 있다. three.js로 그린 관측소와 태풍의 눈 통과 3D 재현이 들어 있다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,6 +292,43 @@ table.answers th { color: var(--muted); font-weight: 500; font-size: 12px; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } .t-baro .trace { stroke-dashoffset: 0; } }
+
+/* 추론 연결 · 평가 · 역할극 · 재현 */
+.deduct { border-left: 3px solid var(--signal); padding: 2px 0 2px 14px; margin: 0 0 12px; }
+.deduct p { margin: 2px 0 0; color: #c7d2cf; font-size: 14px; }
+.links { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.link[aria-pressed="true"] { border-color: var(--signal); background: #2a2414; }
+.rate { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 24px 0 0; background: var(--panel); }
+.rate h3 { margin: 0 0 4px; } .rate p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+.rate textarea { font-size: 16px; }
+.end h3 { font-family: var(--display); font-size: 20px; margin: 24px 0 8px; }
+.end .rate h3 { margin-top: 0; }
+.timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.timer b { font-family: var(--mono); font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.held { display: grid; gap: 6px; margin-top: 6px; }
+.held > div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px; }
+.held .avatar { width: 28px; height: 28px; font-size: 12px; } .held b { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.hand-row { display: grid; gap: 8px; margin: 0 0 14px; }
+.give select, .setup select { min-height: 42px; background: var(--raise); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; font: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.book h3 { font-family: var(--display); font-size: 18px; margin: 20px 0 6px; } .book ul { margin: 0; padding-left: 20px; } .book li { margin-bottom: 6px; } .book .timeline li { margin: 0; }
+.goals { border-collapse: collapse; width: 100%; max-width: 62ch; } .goals td { border-bottom: 1px solid var(--line); padding: 7px 0; } .goals td:last-child { text-align: right; white-space: nowrap; color: var(--signal); }
+.qr { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 18px; } .qr p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.qr-c { background: #fff; border-radius: 4px; } .qr-c svg { display: block; width: 100%; height: auto; }
+.scores { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } .score { border: 1px solid var(--line); border-radius: 8px; padding: 10px; } .score.best { border-color: var(--signal); }
+.score .person { border: 0; background: none; padding: 0; } .score ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; } .score .ok { color: var(--ok); } .score .no { color: var(--muted); }
+#recon { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; padding: 12px; gap: 12px; }
+#recon button, #recon input { pointer-events: auto; }
+.rc-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; } .rc-top > div { max-width: 460px; background: var(--deck); backdrop-filter: blur(6px); padding: 10px 14px; border-radius: 6px; }
+.rc-top h2 { font-family: var(--display); font-size: 20px; margin: 0 0 2px; } .rc-top p { margin: 0; font-size: 13px; color: #c7d2cf; }
+.rc-bot { background: #0a1418d9; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 10px; }
+.rc-read { display: flex; flex-wrap: wrap; gap: 6px 28px; } .rc-read small { display: block; color: var(--muted); font-size: 12px; } .rc-read b { font-family: var(--mono); font-weight: 500; font-size: 19px; font-variant-numeric: tabular-nums; }
+#rc-s { width: 100%; accent-color: var(--signal); } .rc-bot .row > .btn { flex: 0 1 auto; padding: 7px 10px; font-size: 13.5px; } #rc-cut[aria-pressed="true"] { border-color: var(--signal); }
+.rc-note { margin: 0; font-size: 12px; color: var(--muted); }
+body.recon #toast { top: 128px; }
+body.recon #hud, body.recon #log, body.recon #sfx { display: none; }
+@media (max-width: 820px) { body.recon #app { grid-template-rows: minmax(0, 1fr); } body.recon #panel, .rc-top p { display: none; } }
+body.book-only #app { display: none; } body.book-only #title { background: var(--night); }
 </style>
 
 <div id="app">
@@ -300,6 +338,7 @@ table.answers th { color: var(--muted); font-weight: 500; font-size: 12px; }
     <div id="hud"></div>
     <div id="log" aria-live="polite"></div>
     <div id="toast" role="status"></div>
+    <div id="recon" hidden></div>
     <button id="sfx" type="button" aria-pressed="true" title="빗소리·바람·천둥 환경음">♪ 소리 켬</button>
   </section>
   <aside id="panel" aria-label="조사 패널"></aside>
@@ -314,6 +353,7 @@ table.answers th { color: var(--muted); font-weight: 500; font-size: 12px; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 "use strict";
 /* =========================================================
@@ -325,11 +365,6 @@ const FIELD_OPEN = 5;            // 09:00
 const DISPOSE_ROUND = 8;         // 10:30 흉기 처분
 const SAFE_CODE = "0912";
 const PLAYER_COLORS = ["#ffb547", "#5ff0c8", "#ff7fb6", "#f4f4f4"];
-const WEATHER = [
-  [983.6, 31.2, "북서"], [985.0, 28.4, "북서"], [986.9, 25.1, "북서"], [989.1, 21.7, "북서"],
-  [991.0, 18.6, "서북서"], [993.2, 14.6, "서북서"], [995.0, 12.3, "서"], [996.8, 10.4, "서"],
-  [998.1, 9.1, "서남서"], [999.4, 7.8, "서남서"], [1000.6, 6.5, "남서"]
-];
 const timeOf = r => { const m = 390 + r * 30; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
 
 const ROOMS = {
@@ -382,14 +417,20 @@ const SUSPECTS = [
 const SUS = Object.fromEntries(SUSPECTS.map(s => [s.id, s]));
 
 /* ---------- 차트 ---------- */
-const BARO_PTS = [[0,986.0],[60,983.1],[120,979.0],[180,973.2],[240,965.4],[300,956.0],[330,950.8],[350,947.6],[368,946.1],[391,945.8],[412,946.2],[430,950.5],[450,955.9],[480,962.0],[540,970.8],[600,976.5],[660,980.2],[720,982.9]];
-function baroAt(t) {
-  for (let i = 1; i < BARO_PTS.length; i++) {
-    const [t0, p0] = BARO_PTS[i - 1], [t1, p1] = BARO_PTS[i];
-    if (t <= t1) return p0 + (p1 - p0) * (t - t0) / (t1 - t0);
-  }
-  return BARO_PTS[BARO_PTS.length - 1][1];
+// 태풍 '가람' 기압장. t는 18:00부터 잰 분이고, 중심이 00:30에 섬 바로 위를 시속 38km로 지난다.
+// 두 겹의 Holland(1980)형 분포이고, 바람은 이 기압장의 경도풍에 지표 감속비 red를 곱한 값이다.
+const STORM = { t0: 390, spd: 38 / 60, pc: 945.8, A1: 44, R1: 32, A2: 18, R2: 220, f: 8.13e-5, red: 0.88 };
+const stormR = t => Math.abs(t - STORM.t0) * STORM.spd;
+const baroAt = t => { const r = Math.max(stormR(t), 0.01); return STORM.pc + STORM.A1 * Math.exp(-((STORM.R1 / r) ** 2)) + STORM.A2 * Math.exp(-STORM.R2 / r); };
+function modelWind(r) {
+  r = Math.max(r, 0.5); const x1 = (STORM.R1 / r) ** 2, x2 = STORM.R2 / r;
+  const g = 100 * (2 * STORM.A1 * x1 * Math.exp(-x1) + STORM.A2 * x2 * Math.exp(-x2)) / 1.15, c = STORM.f * r * 500;
+  return STORM.red * (Math.sqrt(g + c * c) - c);
 }
+const WEATHER = [
+  [19.4, "북서"], [18.6, "북서"], [17.6, "북서"], [16.6, "북서"], [15.8, "서북서"], [14.6, "서북서"],
+  [12.3, "서"], [10.4, "서"], [9.1, "서남서"], [7.8, "서남서"], [6.5, "남서"]
+].map(([v, d], i) => [baroAt(750 + i * 30), v, d]); // 기압은 STORM 모델, 바람은 작중 설정
 function baroPath(x0, y0, w, h, pMin, pMax) {
   let d = "";
   for (let t = 0; t <= 720; t += 3) {
@@ -401,7 +442,7 @@ function baroPath(x0, y0, w, h, pMin, pMax) {
   return d;
 }
 function baroSVG() {
-  const X = 56, Y = 18, W = 480, H = 190, pMin = 940, pMax = 990;
+  const X = 56, Y = 18, W = 480, H = 190, pMin = 940, pMax = 1000;
   let g = "";
   for (let p = pMin; p <= pMax; p += 5) {
     const y = Y + (1 - (p - pMin) / (pMax - pMin)) * H;
@@ -508,7 +549,7 @@ const CLUES = [
     <p>기압은 945.8hPa 바닥에 닿은 <b>00시 08분부터 00시 52분까지</b> 거의 평평한 선을 그린다. 태풍 '가람'의 눈이 섬 바로 위를 지나간 시간이다. 눈 안에서는 바람이 거의 멎는다.</p>` },
   { id: "C2", room: "forecast", kind: "rec", title: "AWS 서버 화면", html: () => `
     <p>자동기상관측장비(AWS) 서버의 10분 자료.</p>
-    ${tbl(["시각", "기압", "풍향", "풍속", "비고"], [["23:20", "949.9", "남동", "44.0", ""], ["23:30 ~ 01:00", "정상", "결측", "결측", "사유: 통신장애"], ["01:10", "952.1", "북서", "41.5", ""]], [1])}
+    ${tbl(["시각", "기압", "풍향", "풍속", "비고"], [["23:20", baroAt(320).toFixed(1), "남동", "44.0", ""], ["23:30 ~ 01:00", "정상", "결측", "결측", "사유: 통신장애"], ["01:10", baroAt(430).toFixed(1), "북서", "41.5", ""]], [1])}
     <p>같은 시간대 기압 자료는 멀쩡히 들어와 있다. 하필 그 90분, 바람 기록만 사라졌다.</p>` },
   { id: "C4", room: "forecast", kind: "doc", title: "예보 브리핑 메모", html: () => `
     <p>00시 20분부터 01시 30분까지 백승우 감사관과 강서윤 예보관이 진행한 태풍 상황 브리핑 메모. 강서윤의 또박또박한 글씨다.</p>
@@ -543,6 +584,7 @@ const CLUES = [
   { id: "L1", room: "lounge", kind: "obj", title: "휴게실 구내방송 스피커", sets: ["heard_broadcast"], html: () => `
     <p>벽에 달린 구내방송 스피커. 휴게실에 있던 사람들은 00시 40분, 여기서 소장의 목소리를 들었다고 한다.</p>
     <p class="quote">"레이더 돔이다. 풍속 45 넘었다. 다들 내려오지 마라. 아침까지 내가 본다."</p>
+    <p><button class="btn" type="button" onclick="playBroadcast()" style="color:var(--fg)">방송 다시 듣기</button></p>
     <p>그 방송 덕분에 모두 소장이 00시 40분까지 살아 있었다고 믿고 있다.</p>` },
   { id: "L2", room: "lounge", kind: "doc", title: "주방 칠판 메모", html: () => `
     <p>조막례의 주방 칠판. 분필 글씨.</p>
@@ -736,6 +778,7 @@ function avatar(s, size = "") { return `<span class="avatar" style="background:$
 
 /* ---------- 렌더: HUD/패널 ---------- */
 function renderHUD() {
+  if (state.phase === "role") { const e = R.stage === "vote" ? { time: "12:00", name: "마지막 지목" } : ROLE_ROUNDS[R.round]; $("hud").innerHTML = `<div class="hud-box"><div class="clock">09/18 ${e.time}<small>${e.name}</small></div></div>`; return; }
   if (state.phase === "title") { $("hud").innerHTML = ""; return; }
   const r = Math.min(state.round, ROUNDS - 1), [hpa, ws, wd] = WEATHER[r];
   const left = (ROUNDS - state.round) * 30;
@@ -746,6 +789,7 @@ function renderHUD() {
 }
 function renderPanel() {
   const P = $("panel");
+  if (state.phase === "role") return rolePanel();
   if (state.phase !== "play") { P.innerHTML = ""; return; }
   const p = cur(), room = ROOMS[p.pos];
   const here = SUSPECTS.filter(s => suspectRoom(s) === p.pos);
@@ -772,6 +816,9 @@ function renderPanel() {
       }).join("")}</div></div>
     <div class="foot">
       <button class="btn" id="act-note">수첩 <span class="cost">${p.found.length}·${p.testi.length}</span></button>
+      <button class="btn" id="act-link">추론 잇기 <span class="cost">${p.ded.length}/${DEDUCTIONS.length}</span></button>
+      ${G.ok && reconReady(p.found) ? `<button class="btn wide" id="act-recon">태풍의 눈 통과 재현 보기</button>` : ""}
+      <button class="btn" id="act-hint">본부 무전</button>
       <button class="btn" id="act-rules">규칙</button>
       <button class="btn" id="act-accuse">보고서 제출</button>
       <button class="btn ${p.ap < 1 ? "primary" : "ghost"}" id="act-end">차례 마치기</button>
@@ -781,9 +828,12 @@ function renderPanel() {
   P.querySelectorAll(".person").forEach(b => b.onclick = () => openInterrogation(b.dataset.sid));
   P.querySelectorAll(".cell").forEach(b => b.onclick = () => tryMove(b.dataset.room));
   $("act-note").onclick = () => openNotebook("clues");
+  $("act-link").onclick = () => openNotebook("links"); $("act-hint").onclick = openHint;
+  if ($("act-recon")) $("act-recon").onclick = openRecon;
   $("act-rules").onclick = openRules;
   $("act-accuse").onclick = () => openAccuse(false);
   $("act-end").onclick = endTurn;
+  saveGame();
 }
 function renderAll() { renderHUD(); renderPanel(); sync3D(); }
 
@@ -880,12 +930,14 @@ function ask(sid, tid) {
 /* ---------- 수첩 ---------- */
 function openNotebook(tab) {
   const p = cur();
-  const tabs = [["clues", `단서 ${p.found.length}`], ["testi", `증언 ${p.testi.length}`], ["people", "인물"], ["memo", "메모"]];
+  const tabs = [["clues", `단서 ${p.found.length}`], ["testi", `증언 ${p.testi.length}`], ["links", `추론 ${p.ded.length}`], ["people", "인물"], ["memo", "메모"]];
   let body = "";
   if (tab === "clues") {
     body = p.found.length ? `<div class="list">${p.found.map(id => { const c = CLUE[id]; return `<button class="item" data-c="${id}"><span class="meta">증거 ${CLUE_NO[id]} · ${KIND[c.kind]}</span><span>${c.title}</span></button>`; }).join("")}</div>` : `<p class="empty">아직 찾은 단서가 없다. 방을 수색해 보자.</p>`;
   } else if (tab === "testi") {
     body = p.testi.length ? p.testi.map(k => { const [sid, tid] = k.split(":"), t = TOPICS[sid].find(x => x.id === tid); return `<div class="said"><div class="q"><b style="color:${SUS[sid].color}">${SUS[sid].name}</b> · ${t.q}</div><div class="a">${t.a}</div></div>`; }).join("") : `<p class="empty">아직 들은 증언이 없다. 같은 방에 있는 사람을 심문해 보자.</p>`;
+  } else if (tab === "links") {
+    body = linkTabHTML(p);
   } else if (tab === "people") {
     body = `<div class="profiles"><div class="profile victim"><span class="avatar" style="background:#7b5550">윤</span><div><h4>피해자 · ${VICTIM.name}</h4><p>${VICTIM.info}</p></div></div>
       ${SUSPECTS.map(s => `<div class="profile">${avatar(s)}<div><h4>${s.name} <span style="color:var(--muted);font-weight:400;font-size:12.5px">${s.role}</span></h4><p>${s.profile}</p><p class="lbl" style="margin-top:6px">지금 · ${ROOMS[suspectRoom(s)].short}</p></div></div>`).join("")}</div>`;
@@ -895,10 +947,11 @@ function openNotebook(tab) {
   const nbClose = () => { saveMemo(); if (state.phase === "final") processFinalResume(); };
   openModal(`<h2>${esc(p.name)} 조사관의 수첩</h2><div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab ${k === tab ? "on" : ""}" data-tab="${k}" role="tab" aria-selected="${k === tab}">${l}</button>`).join("")}</div>${body}`, { wide: true, onClose: nbClose });
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { saveMemo(); openNotebook(b.dataset.tab); });
+  if (tab === "links") return bindLinks();
   document.querySelectorAll(".item").forEach(b => b.onclick = () => { openModal(clueCard(CLUE[b.dataset.c]) + `<div class="row" style="margin-top:14px"><button class="btn" id="back">수첩으로</button></div>`, { wide: true, onClose: state.phase === "final" ? processFinalResume : null }); $("back").onclick = () => openNotebook("clues"); });
   if (tab === "memo") { const m = $("memo-t"); m.oninput = saveMemo; }
 }
-function saveMemo() { const m = $("memo-t"); if (m) cur().notes = m.value; }
+function saveMemo() { const m = $("memo-t"); if (m) { cur().notes = m.value; saveGame(); } }
 
 function rulesHTML() {
   return `<h2>조사 규칙</h2><div class="prose">
@@ -906,6 +959,7 @@ function rulesHTML() {
   <p><b>시간.</b> 한 라운드는 30분이다. 06:30부터 11:30까지 11라운드. 라운드마다 모든 조사관이 한 번씩 차례를 갖는다.</p>
   <p><b>행동.</b> 차례마다 행동 ${state.apMax || 3}개. 붙어 있는 방으로 이동, 방 수색(단서 한 장), 같은 방에 있는 사람에게 질문 하나. 모두 행동 1개씩 든다.</p>
   <p><b>단서는 단서를 부른다.</b> 어떤 단서와 질문은 다른 단서나 증언을 먼저 알아야 열린다. 인물들은 시간마다 관측소를 돌아다닌다. 평면도의 점이 지금 위치다.</p>
+  <p><b>추론 잇기.</b> 수첩에서 서로 어긋나거나 이어지는 기록 두 개를 고르면 추론이 남고 행동 1개를 돌려받는다. <b>본부 무전</b>으로 힌트를 들을 수 있지만 S 등급은 받을 수 없다. 진행 상황은 이 기기에 저장된다.</p>
   <p><b>관측노장</b>은 바람이 잦아드는 09:00부터 나갈 수 있다. 잠긴 장치의 비밀번호는 직접 입력한다.</p>
   <p><b>보고서</b>는 조사관마다 한 번만 낼 수 있고, 내면 차례가 끝난다. 범인과 알리바이 트릭을 모두 맞히면 사건 해결. 하나라도 틀리면 그 조사관은 탈락한다. 나머지 항목은 보고서 등급을 정한다.</p>
   <p><b>여럿이 할 때.</b> 단서와 증언은 찾은 사람의 수첩에만 남는다. 차례가 바뀌면 기기를 다음 사람에게 넘긴다. 가장 먼저 해결한 조사관이 이긴다. 12:00까지 아무도 풀지 못하면 남은 조사관 모두 마지막 보고서를 낸다.</p>
@@ -943,7 +997,7 @@ function onRoundStart() {
   if (ev) { log(ev); state.pendingEvent = ev; }
 }
 function beginTurn() {
-  const p = cur(); p.ap = state.apMax;
+  const p = cur(); p.ap = state.apMax; p.tries = LINK_TRIES;
   const ev = state.pendingEvent; state.pendingEvent = null;
   renderAll();
   if (multi()) {
@@ -989,18 +1043,18 @@ function processFinalResume() { state.finalQueue.unshift(state.turn); processFin
 function grade(p) {
   const n = ACCUSE.filter(q => p.answers && p.answers[q.id] === q.truth).length;
   const r = p.answerRound ?? ROUNDS;
-  if (n === 5 && r <= 6) return ["S", "완벽한 보고서"];
+  if (n === 5 && r <= 6 && !p.hints) return ["S", "완벽한 보고서"];
   if (n === 5) return ["A", "빈틈없는 보고서"];
   if (n === 4) return ["B", "핵심을 짚은 보고서"];
   return ["C", "범인은 잡았지만 아쉬운 보고서"];
 }
 function endGame() {
-  state.phase = "end"; renderPanel(); renderHUD(); sync3D();
+  store.del(SAVE_KEY); state.phase = "end"; renderPanel(); renderHUD(); sync3D();
   const win = state.winners.length > 0;
   const ansTable = state.players.filter(p => p.answers).length ? `<h3 style="font-family:var(--display);font-size:20px;margin:22px 0 8px">제출된 보고서</h3><div class="tbl-wrap"><table class="answers"><thead><tr><th>항목</th><th>진실</th>${state.players.filter(p => p.answers).map(p => `<th style="color:${p.color}">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>
     ${ACCUSE.map(q => `<tr><td>${q.label}</td><td>${q.opts.find(o => o[0] === q.truth)[1]}</td>${state.players.filter(p => p.answers).map(p => { const v = p.answers[q.id], ok = v === q.truth; return `<td class="${ok ? "ok" : "no"}">${ok ? "맞음" : (q.opts.find(o => o[0] === v) || ["", "—"])[1]}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const winHead = win ? `<div class="lbl">사건 종결 · ${state.solvedRound >= ROUNDS ? "12:00" : timeOf(state.solvedRound)}</div><h1>바람이 멎은 하늘에서</h1>
-    ${state.winners.map(p => { const [g, t] = grade(p); return `<div class="grade"><b>${g}</b><span>${esc(p.name)} 조사관 · ${t}</span></div>`; }).join(" ")}
+    ${state.winners.map(p => { const [g, t] = grade(p); return `<div class="grade"><b>${g}</b><span>${esc(p.name)} 조사관 · ${t} · 추론 ${p.ded.length}/${DEDUCTIONS.length}</span></div>`; }).join(" ")}
     <div class="prose"><p class="lead">12시 4분, 해경 헬기가 가랑도 헬리패드에 내렸다. 보고서를 다 읽은 수사팀장이 강서윤 앞에 섰다. 그녀는 오래 바다를 보다가 입을 열었다.</p></div>
     <div class="confess">
       <p>그 밤, 저는 서른 살이었어요. 해수면온도 초기장을 하루 전 파일로 넣었다는 걸 새벽 세 시, 재수정 런을 돌리고서야 알았어요. 화면에 서쪽으로 꺾이는 진로가 떴을 때 저는 그게 서포항이라는 걸 알았어요. 그리고 삭제 키를 눌렀어요.</p>
@@ -1022,14 +1076,15 @@ function endGame() {
   T.innerHTML = `<div class="t-wrap end" style="max-width:820px">${winHead}${ansTable}
     <h3 style="font-family:var(--display);font-size:20px;margin:24px 0 4px">그날 밤의 진짜 시간표</h3>
     <ol class="timeline">${TIMELINE.map(([t, d, k]) => `<li class="${k ? "key" : ""}"><time>${t}</time><span>${d}</span></li>`).join("")}</ol>
-    ${epi}
-    <div class="row" style="margin:20px 0 40px"><button class="btn primary" id="again">새 조사 시작</button></div></div>`;
-  T.scrollTop = 0;
+    ${epi}${rateHTML()}
+    <div class="row" style="margin:20px 0 40px"><button class="btn primary" id="again">새 조사 시작</button>${G.ok ? `<button class="btn" id="end-recon">태풍의 눈 통과 재현 보기</button>` : ""}</div></div>`;
+  T.scrollTop = 0; bindRate(`수사 ${state.players.length}인`);
+  if ($("end-recon")) $("end-recon").onclick = () => { T.hidden = true; openRecon(); };
   $("again").onclick = () => showTitle();
 }
 
 /* ---------- 타이틀 / 프롤로그 ---------- */
-const setup = { n: 1, ap: 3, names: ["한결", "도하", "이안", "서진"] };
+const setup = { mode: "role", n: 1, ap: 3, names: ["한결", "도하", "이안", "서진"], rn: 4, pick: "random", rnames: ["", "", "", "", "", ""] };
 function showTitle() {
   state.phase = "title"; renderAll();
   const T = $("title"); T.hidden = false;
@@ -1042,7 +1097,7 @@ function showTitle() {
       <svg class="t-baro" viewBox="0 0 ${bw} ${bh}" aria-hidden="true">
         ${Array.from({ length: 13 }, (_, i) => `<path d="M${i * 80} 0 Q${i * 80 - 8} ${bh / 2} ${i * 80} ${bh}" stroke="#29424a" fill="none" stroke-width="1"/>`).join("")}
         ${Array.from({ length: 6 }, (_, i) => `<line x1="0" x2="${bw}" y1="${i * 30}" y2="${i * 30}" stroke="#1d3238" stroke-width="1"/>`).join("")}
-        <path class="trace" d="${baroPath(0, 6, bw, bh - 12, 940, 990)}" fill="none" stroke="#a796e8" stroke-width="2.2" stroke-linejoin="round"/>
+        <path class="trace" d="${baroPath(0, 6, bw, bh - 12, 940, 1000)}" fill="none" stroke="#a796e8" stroke-width="2.2" stroke-linejoin="round"/>
       </svg>
     </div>
     <div class="t-grid">
@@ -1057,8 +1112,18 @@ function showTitle() {
   </div>`;
   bindSetup();
 }
+function modeSeg() {
+  const sv = setup.mode === "role" ? store.get(ROLE_KEY) : store.get(SAVE_KEY);
+  return `<div class="seg" id="seg-mode">${[["role", "역할극 · 4~6인"], ["solo", "수사 · 1~4인"]].map(([k, l]) => `<button type="button" data-m="${k}" class="${setup.mode === k ? "on" : ""}" aria-pressed="${setup.mode === k}">${l}</button>`).join("")}</div>
+    <p style="margin:0;color:var(--muted);font-size:14px">${setup.mode === "role" ? "각자 용의자가 되어 비밀과 목표를 품고 토론한다. 이 중 한 명이 범인이다." : "조사관이 되어 관측소를 뒤지고 여섯 용의자를 심문한다. 혼자서도 할 수 있다."}</p>
+    ${sv ? `<button class="btn" type="button" id="t-resume">하던 게임 이어하기</button>` : ""}`;
+}
 function setupInner() {
-  return `<div><div class="lbl" style="margin-bottom:6px">조사관 수</div><div class="seg" id="seg-n">${[1, 2, 3, 4].map(n => `<button type="button" data-n="${n}" class="${setup.n === n ? "on" : ""}" aria-pressed="${setup.n === n}">${n}명</button>`).join("")}</div></div>
+  if (setup.mode === "role") return modeSeg() + `<div><div class="lbl" style="margin-bottom:6px">참가자 수</div><div class="seg" id="seg-rn">${[4, 5, 6].map(n => `<button type="button" data-n="${n}" class="${setup.rn === n ? "on" : ""}" aria-pressed="${setup.rn === n}">${n}명</button>`).join("")}</div></div>
+    <div><div class="lbl" style="margin-bottom:6px">배역</div><div class="seg" id="seg-pick">${[["random", "무작위"], ["fixed", "직접 앉기"]].map(([k, l]) => `<button type="button" data-p="${k}" class="${setup.pick === k ? "on" : ""}" aria-pressed="${setup.pick === k}">${l}</button>`).join("")}</div></div>
+    <div class="names">${ROLE_CAST[setup.rn].map((sid, i) => `<label><span class="chip" style="background:${setup.pick === "fixed" ? SUS[sid].color : "var(--muted)"}"></span><input id="rname-${i}" value="${esc(setup.rnames[i])}" placeholder="${setup.pick === "fixed" ? SUS[sid].name + " 역 참가자" : "참가자 " + (i + 1)}" maxlength="10" aria-label="${setup.pick === "fixed" ? SUS[sid].name + " 역" : "참가자 " + (i + 1)} 이름"></label>`).join("")}</div>
+    <div class="row"><button class="btn primary" type="submit">역할극 시작</button><button class="btn" type="button" id="t-rules">진행 방법</button></div>`;
+  return modeSeg() + `<div><div class="lbl" style="margin-bottom:6px">조사관 수</div><div class="seg" id="seg-n">${[1, 2, 3, 4].map(n => `<button type="button" data-n="${n}" class="${setup.n === n ? "on" : ""}" aria-pressed="${setup.n === n}">${n}명</button>`).join("")}</div></div>
         <div class="names">${Array.from({ length: setup.n }, (_, i) => `<label><span class="chip" style="background:${PLAYER_COLORS[i]}"></span><input id="pname-${i}" value="${esc(setup.names[i])}" maxlength="10" aria-label="조사관 ${i + 1} 이름"></label>`).join("")}</div>
         <div><div class="lbl" style="margin-bottom:6px">난이도</div><div class="seg" id="seg-ap"><button type="button" data-ap="3" class="${setup.ap === 3 ? "on" : ""}" aria-pressed="${setup.ap === 3}">정석 · 행동 3</button><button type="button" data-ap="4" class="${setup.ap === 4 ? "on" : ""}" aria-pressed="${setup.ap === 4}">여유 · 행동 4</button></div></div>
         <div class="row"><button class="btn primary" type="submit">사건 파일 열기</button><button class="btn" type="button" id="t-rules">규칙</button></div>
@@ -1066,14 +1131,19 @@ function setupInner() {
 }
 function bindSetup() {
   const F = $("setup-f");
-  const keepNames = () => { for (let i = 0; i < setup.n; i++) { const el = $("pname-" + i); if (el) setup.names[i] = el.value; } };
+  const redraw = () => { keepNames(); F.innerHTML = setupInner(); bindSetup(); };
+  F.querySelectorAll("#seg-mode button").forEach(b => b.onclick = () => { keepNames(); setup.mode = b.dataset.m; redraw(); });
+  F.querySelectorAll("#seg-rn button").forEach(b => b.onclick = () => { keepNames(); setup.rn = +b.dataset.n; redraw(); });
+  F.querySelectorAll("#seg-pick button").forEach(b => b.onclick = () => { keepNames(); setup.pick = b.dataset.p; redraw(); });
+  if ($("t-resume")) $("t-resume").onclick = () => setup.mode === "role" ? resumeRole() : resumeGame();
+  const keepNames = () => { for (let i = 0; i < 6; i++) { const el = $("rname-" + i); if (el) setup.rnames[i] = el.value; } for (let i = 0; i < setup.n; i++) { const el = $("pname-" + i); if (el) setup.names[i] = el.value; } };
   F.querySelectorAll("#seg-n button").forEach(b => b.onclick = () => { keepNames(); setup.n = +b.dataset.n; F.innerHTML = setupInner(); bindSetup(); });
   F.querySelectorAll("#seg-ap button").forEach(b => b.onclick = () => { keepNames(); setup.ap = +b.dataset.ap; F.innerHTML = setupInner(); bindSetup(); });
-  $("t-rules").onclick = () => { state.apMax = setup.ap; openRules(); };
-  F.onsubmit = e => { e.preventDefault(); keepNames(); startGame(); };
+  $("t-rules").onclick = () => { if (setup.mode === "role") return openModal(roleRulesHTML(), { wide: true }); state.apMax = setup.ap; openRules(); };
+  F.onsubmit = e => { e.preventDefault(); keepNames(); setup.mode === "role" ? startRole() : startGame(); };
 }
 function startGame() {
-  state.players = Array.from({ length: setup.n }, (_, i) => ({ name: (setup.names[i] || "").trim() || `조사관${i + 1}`, color: PLAYER_COLORS[i], pos: "lounge", ap: setup.ap, know: new Set(), found: [], testi: [], out: false, notes: "", answers: null, answerRound: null }));
+  state.players = Array.from({ length: setup.n }, (_, i) => ({ name: (setup.names[i] || "").trim() || `조사관${i + 1}`, color: PLAYER_COLORS[i], pos: "lounge", ap: setup.ap, know: new Set(), found: [], testi: [], out: false, notes: "", ded: [], tries: LINK_TRIES, hints: 0, hintLv: {}, answers: null, answerRound: null }));
   state.apMax = setup.ap; state.round = 0; state.turn = 0; state.disposed = false; state.log = []; state.winners = []; state.solvedRound = null; state.pendingEvent = null;
   state.phase = "play";
   $("title").hidden = true;
@@ -1319,7 +1389,7 @@ function init3D() {
     try {
       const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
       const comp = new THREE.EffectComposer(renderer, rt);
-      comp.addPass(new THREE.RenderPass(scene, camera));
+      G.rp = new THREE.RenderPass(scene, camera); comp.addPass(G.rp);
       G.bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), LOWQ ? 0.6 : 0.85, 0.55, 0.88); comp.addPass(G.bloom);
       G.grade = new THREE.ShaderPass(GRADE_SHADER()); comp.addPass(G.grade);
       G.composer = comp;
@@ -1632,7 +1702,7 @@ function addProps(id, cx, cz) {
     const bx = cx + 1.25, bz = cz + 0.85;
     table(0.8, 0.5, 0.42, wood, bx, bz);
     box(0.62, 0.04, 0.34, mat(0x2a2320), bx, Y + 0.47, bz);
-    G.drum = cyl(0.1, 0.1, 0.24, new THREE.MeshStandardMaterial({ roughness: 0.7, map: canvasTex(256, 96, (x, w, h) => { x.fillStyle = "#efeee4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#cfc8e4"; for (let i = 0; i < w; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 12) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); } x.strokeStyle = "#6b4fc8"; x.lineWidth = 2.5; x.beginPath(); BARO_PTS.forEach(([t, p], k) => { const px = t / 720 * w, py = (990 - p) / 50 * h; k ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); }) }), bx - 0.12, Y + 0.62, bz, 20);
+    G.drum = cyl(0.1, 0.1, 0.24, new THREE.MeshStandardMaterial({ roughness: 0.7, map: canvasTex(256, 96, (x, w, h) => { x.fillStyle = "#efeee4"; x.fillRect(0, 0, w, h); x.strokeStyle = "#cfc8e4"; for (let i = 0; i < w; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); } for (let j = 0; j < h; j += 12) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); } x.strokeStyle = "#6b4fc8"; x.lineWidth = 2.5; x.beginPath(); for (let t = 0; t <= 720; t += 6) x.lineTo(t / 720 * w, (1000 - baroAt(t)) / 60 * h); x.stroke(); }) }), bx - 0.12, Y + 0.62, bz, 20);
     const pen = box(0.3, 0.012, 0.012, metal, bx + 0.08, Y + 0.66, bz + 0.1); pen.rotation.y = 0.2;
     const glass = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.34, 0.32), new THREE.MeshStandardMaterial({ color: 0xa8c4d0, transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.4, depthWrite: false })); glass.position.set(bx, Y + 0.66, bz); scene.add(glass);
     shelf(cx - 1.55, cz + 0.9, 0.7, 1.0, Math.PI / 2);
@@ -1837,7 +1907,7 @@ function sync3D(rebuild) {
   const r = Math.min(state.round, ROUNDS - 1);
   const counts = {};
   SUSPECTS.forEach(s => {
-    const room = state.phase === "title" ? "lounge" : suspectRoom(s, r);
+    const room = state.phase === "title" ? "lounge" : state.phase === "role" ? R.pos[s.id] || "lounge" : suspectRoom(s, r);
     const k = counts[room] = (counts[room] || 0); counts[room]++;
     const [cx, cz] = roomXZ(room), [ox, oz] = SUS_SLOTS[k % SUS_SLOTS.length];
     routeTo(G.sus[s.id], room, new THREE.Vector3(cx + ox, FLOOR_Y, cz + oz));
@@ -1863,10 +1933,11 @@ function resize3D() {
   if (!G.ok) return;
   const st = $("stage"), w = st.clientWidth, h = st.clientHeight;
   G.renderer.setSize(w, h, false); G.camera.aspect = w / Math.max(h, 1);
-  G.orbit.r = Math.max(G.orbit.r, w < 520 ? 27 : 20);
+  if (!RC.on) G.orbit.r = Math.max(G.orbit.r, w < 520 ? 27 : 20);
   G.camera.updateProjectionMatrix();
   if (G.composer) { G.composer.setPixelRatio(G.pr); G.composer.setSize(w, h); G.grade.uniforms.uRes.value.set(w * G.pr, h * G.pr); }
 }
+const zoomTo = r => { const [a, b] = G.rRange || [7, 40]; return Math.min(b, Math.max(a, r)); };
 function bindPointer(el) {
   const pts = new Map(); let down = null, moved = 0, pinch0 = 0;
   el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); down = [e.clientX, e.clientY]; moved = 0; G.userCam = true; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
@@ -1874,13 +1945,13 @@ function bindPointer(el) {
     if (pts.has(e.pointerId)) {
       const prev = pts.get(e.pointerId); const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 1) { G.orbit.theta -= dx * 0.006; G.orbit.phi = Math.min(1.35, Math.max(0.3, G.orbit.phi - dy * 0.005)); }
-      else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) G.orbit.r = Math.min(40, Math.max(7, G.orbit.r * pinch0 / d)); pinch0 = d; }
+      else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) G.orbit.r = zoomTo(G.orbit.r * pinch0 / d); pinch0 = d; }
       moved += Math.abs(dx) + Math.abs(dy); if (moved > 7) G.intro = null;
     } else hoverAt(e);
   });
   const up = e => { const wasClick = pts.size === 1 && moved < 7; pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (wasClick && e.type === "pointerup") clickAt(e); };
   el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-  el.addEventListener("wheel", e => { e.preventDefault(); G.intro = null; G.orbit.r = Math.min(40, Math.max(7, G.orbit.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  el.addEventListener("wheel", e => { e.preventDefault(); G.intro = null; G.orbit.r = zoomTo(G.orbit.r * (1 + Math.sign(e.deltaY) * 0.08)); }, { passive: false });
 }
 function pick(e) {
   const rc = G.renderer.domElement.getBoundingClientRect();
@@ -1891,7 +1962,7 @@ function pick(e) {
   return null;
 }
 function hoverAt(e) {
-  if (state.phase !== "play" || !$("modal").hidden) return;
+  if (RC.on || state.phase !== "play" || !$("modal").hidden) return;
   const h = pick(e); const el = G.renderer.domElement;
   el.style.cursor = h ? "pointer" : "grab";
   ROOM_IDS.forEach(id => { const m = G.floorBy[id].material; m.emissive.setHex(m.userData.base || 0); });
@@ -1899,7 +1970,7 @@ function hoverAt(e) {
   G.hoverSid = h && h.sid || null;
 }
 function clickAt(e) {
-  if (state.phase !== "play" || !$("modal").hidden) return;
+  if (RC.on || state.phase !== "play" || !$("modal").hidden) return;
   const h = pick(e); if (!h) return;
   if (h.sid) { const p = cur(), s = SUS[h.sid]; if (suspectRoom(s) === p.pos) { if (p.ap < 1) toast("남은 행동이 없다."); else openInterrogation(h.sid); } else toast(`${s.name} · ${s.role}. 지금 ${ROOMS[suspectRoom(s)].short}에 있다.`); return; }
   if (h.room) tryMove(h.room);
@@ -1971,8 +2042,9 @@ function loop() {
   requestAnimationFrame(loop);
   const rawDt = G.clock.getDelta(), dt = Math.min(rawDt, 0.05), t = G.clock.elapsedTime;
   G.uTime.value = t;
+  if (RC.on) return reconFrame(dt, t);
   const r = Math.min(state.round, ROUNDS - 1), title = state.phase === "title";
-  const stormT = title ? 1 : Math.max(0.12, (WEATHER[r][1] - 5) / 26), dayT = title ? 0 : 0.28 + 0.72 * r / (ROUNDS - 1);
+  const stormT = title ? 1 : Math.max(0.12, (WEATHER[r][1] - 5) / 14.4), dayT = title ? 0 : 0.28 + 0.72 * r / (ROUNDS - 1);
   G.storm += (stormT - G.storm) * Math.min(1, dt * 0.6); G.dayK += (dayT - G.dayK) * Math.min(1, dt * 0.6);
   const storm = G.storm, day = G.dayK;
   // 하늘·조명
@@ -2047,9 +2119,552 @@ function loop() {
     if (avg > 0.03 && P.stage < 3) { P.stage++; if (P.stage === 1 && G.pr > 1) { G.pr = 1; G.renderer.setPixelRatio(1); resize3D(); } else if (P.stage === 2 && G.bloom) G.bloom.enabled = false; else if (P.stage === 3) { G.renderer.shadowMap.enabled = false; G.scene.traverse(o2 => { if (o2.material) o2.material.needsUpdate = true; }); } } }
 }
 
+/* =========================================================
+   수사 모드 보조: 추론 연결 · 본부 무전 · 이어하기
+   ========================================================= */
+// a, b 가운데 하나씩을 함께 고르면 추론이 성립한다
+const DEDUCTIONS = [
+  { id: "card", a: ["T3"], b: ["T4"], title: "카드만 탑을 나갔다", text: "소장의 카드는 23시 49분에 탑을 나갔는데, 소장도 카드도 탑 안에 있었다. 누군가 그 카드로 나갔고, 나중에 재킷 주머니에 되돌려 놓았다." },
+  { id: "calm", a: ["C1", "F1"], b: ["L1", "M2", "T4"], title: "무풍 속의 강풍", text: "방송이 나온 00시 40분, 섬은 태풍의 눈 안에 있었다. 바람은 초속 3미터도 되지 않았다. '풍속 45 넘었다'는 말은 그 시각에 나올 수 없다." },
+  { id: "voice", a: ["T4"], b: ["M2"], title: "녹음된 목소리", text: "예약 방송 파일 이름이 녹음기의 마지막 녹음과 같다. 모두가 들은 것은 23시 32분에 남긴 음성 일지였다. 00시 40분의 생존 증거는 사라졌다." },
+  { id: "weapon", a: ["E1"], b: ["E2", "E2x"], title: "돌아온 회전축", text: "소장이 돔으로 들고 간 회전축이 반납 기록도 없이 서랍으로 돌아왔다. 돔에서 그것을 들고 나온 사람이 범인이다." },
+  { id: "room", a: ["D1"], b: ["L2", "T:mrl:night"], title: "비어 있던 방", text: "23시 09분에 노트북이 잠들었고 23시 30분 문밖의 라면에는 대답이 없었다. 강서윤이 말한 알리바이를 받쳐 주는 기록이 하나도 없다." },
+  { id: "finger", a: ["M2"], b: ["C3"], title: "예약한 사람의 지문", text: "00시 40분 방송은 23시 53분 FC-02에서 등록되었다. 그 시각 FC-02에는 지문으로 로그인한 한 사람이 있었다." },
+  { id: "erase", a: ["C2"], b: ["F1"], title: "지워진 90분", text: "현장 기록은 멀쩡한데 서버에서만 바람이 '결측'이다. 통신장애가 아니라, 눈이 지나간 사실을 숨기려고 누군가 지운 것이다." },
+  { id: "bswok", a: ["O5", "B1"], b: ["M1"], title: "비겁하지만 범인은 아닌", text: "백승우에게는 동기가 있었다. 그러나 23시 28분부터 00시 11분까지 끊기지 않은 통화가 그를 통신실에 묶어 두었다." },
+  { id: "ohnok", a: ["O2"], b: ["D4"], title: "소장실의 침입자", text: "오한나는 23시 06분부터 19분까지 소장실에서 서류를 찍고 있었다. 숨긴 것은 살인이 아니라 무단 침입이었다." },
+  { id: "jmrok", a: ["E3"], b: ["F1", "C1"], title: "지어낸 야장", text: "00시의 야장에는 남동풍 41미터가 적혀 있지만 실제로는 눈이 다가와 바람이 잦아들던 때였고, 01시에는 이미 북서풍이었다. 민재호는 관측하지 않았다. 자고 있었다." }
+];
+const LINK_TRIES = 3;
+const linkKeys = p => p.found.concat(p.testi.map(k => "T:" + k));
+const linkName = k => { if (k[0] !== "T" || k[1] !== ":") return CLUE[k].title; const [, sid, tid] = k.split(":"); return `${SUS[sid].name} · ${TOPICS[sid].find(t => t.id === tid).q}`; };
+function tryLink(p, x, y) {
+  const d = DEDUCTIONS.find(d => (d.a.includes(x) && d.b.includes(y)) || (d.a.includes(y) && d.b.includes(x)));
+  if (d && p.ded.includes(d.id)) return { dup: d };
+  if (d) { p.ded.push(d.id); p.ap = Math.min(state.apMax + 1, p.ap + 1); return { ok: d }; }
+  p.tries--; return {};
+}
+function linkTabHTML(p) {
+  const done = p.ded.map(id => DEDUCTIONS.find(d => d.id === id));
+  return `<p class="empty" style="font-style:normal">서로 이어지거나 어긋나는 기록 두 개를 고른다. 맞으면 추론이 남고 행동 1개를 돌려받는다. 빗나갈 기회는 한 차례에 ${LINK_TRIES}번이다. <b>남은 기회 ${p.tries}</b></p>
+    ${done.map(d => `<div class="deduct"><b>${d.title}</b><p>${d.text}</p></div>`).join("")}
+    <div id="link-msg" class="lbl" role="status" style="min-height:20px;margin:6px 0"></div>
+    <div class="links">${linkKeys(p).map(k => `<button class="item link" data-k="${k}" aria-pressed="false"><span>${linkName(k)}</span></button>`).join("") || `<p class="empty">단서나 증언이 두 개 이상 있어야 한다.</p>`}</div>`;
+}
+function bindLinks() {
+  const p = cur(); let sel = [];
+  document.querySelectorAll(".link").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (sel.includes(k)) { sel = sel.filter(x => x !== k); b.setAttribute("aria-pressed", "false"); return; }
+    if (p.tries < 1) { $("link-msg").textContent = "이번 차례에는 더 이어 볼 수 없다. 다음 차례에 다시 해 보자."; return; }
+    sel.push(k); b.setAttribute("aria-pressed", "true");
+    if (sel.length < 2) return;
+    const r = tryLink(p, sel[0], sel[1]);
+    if (r.ok) { log(`${p.name} 조사관이 두 기록을 이었다.`); renderAll(); openNotebook("links"); $("link-msg").textContent = `추론 성립 · ${r.ok.title}`; return; }
+    document.querySelectorAll(".link").forEach(x => x.setAttribute("aria-pressed", "false")); sel = [];
+    $("link-msg").textContent = r.dup ? "이미 이어 본 기록이다." : `두 기록에서 새로 드러나는 것은 없다. 남은 기회 ${p.tries}`;
+    saveGame();
+  });
+}
+
+// 앞에서부터 아직 모르는 첫 항목을 알려 준다
+const HINTS = [
+  { need: ["T3", "T4"], all: true, h: ["관측탑부터 끝까지 뒤져 보게. 나간 사람과 남은 사람의 수가 맞나?", "관측탑의 방풍문 출입 기록과 재킷 주머니 속 물건을 나란히 놓고 보게."] },
+  { need: ["C1", "F1"], h: ["그 섬에는 전기가 끊겨도 거짓말을 못 하는 기계가 하나 있네.", "예보실 구석에서 돌아가는 자기기압계 기록지를 찾아보게. 평평한 구간이 몇 시인가?"] },
+  { need: ["M2"], h: ["마지막 방송은 누가, 어디서 틀었나? 들은 사람 말고 장비에게 묻게.", "누구에게든 어젯밤 행적을 들은 뒤 통신실을 수색해 구내방송 로그를 확인하게."] },
+  { need: ["E1"], h: ["둥근 상처를 낼 만한 물건이 어디에 보관되는지 확인했나?", "장비실의 장비 반출 대장을 보게."] },
+  { need: ["E2", "E2x"], h: ["소장이 들고 나간 물건은 지금 어디 있나? 오전 10시 반을 넘기면 늦을지도 모르네.", "대장을 확인했으면 장비실을 한 번 더 수색해 부품 서랍을 열어 보게."] },
+  { need: ["C3"], h: ["예약 방송을 등록한 단말이 있을 걸세. 그 앞에 앉았던 사람을 찾게.", "방송 로그를 본 뒤 예보실을 다시 수색해 FC-02의 접속 기록을 확인하게."] },
+  { need: ["O3"], h: ["동기는 5년 전에 있네. 소장이 평생 잊으면 안 되는 날이라던 날짜 말일세.", "소장실 벽 금고의 번호는 하늬가 서포항을 덮친 월과 일, 네 자리일세."] }
+];
+function openHint() {
+  const p = cur(), i = HINTS.findIndex(h => h.all ? !h.need.every(k => p.know.has(k)) : !h.need.some(k => p.know.has(k)));
+  if (i < 0) { openModal(`<h2>본부 무전</h2><div class="prose"><p class="lead">"필요한 기록은 다 모였네. 이제 자네가 결론을 쓸 차례야."</p></div>`); return; }
+  const lv = p.hintLv[i] || 0;
+  openModal(`<h2>본부 무전</h2><div class="prose"><p>잡음 너머로 수사팀장의 목소리가 들린다. 힌트를 받으면 보고서 최고 등급이 S에서 A로 내려간다. 그 뒤로는 몇 번을 받아도 더 내려가지 않는다.</p>
+    ${HINTS[i].h.slice(0, lv).map(t => `<p class="lead">"${t}"</p>`).join("")}</div>
+    <div class="row">${lv < 2 ? `<button class="btn primary" id="h-get">${lv ? "더 자세히 듣기" : "힌트 듣기"}</button>` : ""}<button class="btn" id="h-no">무전 끄기</button></div>`);
+  $("h-no").onclick = closeModal;
+  if (lv < 2) $("h-get").onclick = () => { p.hintLv[i] = lv + 1; p.hints++; saveGame(); openHint(); };
+}
+
+const SAVE_KEY = "mb-save-1";
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+function saveGame() {
+  if (state.phase !== "play") return;
+  store.set(SAVE_KEY, Object.assign({}, state, { winners: [], players: state.players.map(p => Object.assign({}, p, { know: [...p.know] })) }));
+}
+function resumeGame() {
+  const s = store.get(SAVE_KEY); if (!s) return;
+  s.players.forEach(p => { p.know = new Set(p.know); });
+  Object.assign(state, s, { phase: "play" });
+  $("title").hidden = true; renderLog(); sync3D(true); renderAll();
+  if (multi()) { openModal(`<div class="handoff"><div class="lbl">${timeOf(state.round)} · 이어하기</div><div class="big">${esc(cur().name)} 조사관 차례</div><button class="btn primary" id="go">수첩 펼치기</button></div>`, { closable: false }); $("go").onclick = closeModal; }
+}
+
+/* ---------- 플레이 후 평가 ---------- */
+const TIERS = [["S", "인생작"], ["A", "추천작"], ["B", "괜찮음"], ["C", "애매함"], ["D", "아쉬움"], ["F", "비추천"]];
+function rateHTML() {
+  return `<section class="rate"><h3>이 사건, 어땠나요?</h3><p>별점은 이 기기에만 남고 어디로도 전송되지 않습니다. 복사해서 만든 사람에게 보내 주세요.</p>
+    <div class="seg" id="rate-seg">${TIERS.map(([t, n]) => `<button type="button" data-t="${t}" aria-pressed="false"><b>${t}</b> ${n}</button>`).join("")}</div>
+    <label class="lbl" for="rate-t" style="display:block;margin:12px 0 6px">좋았던 점, 막혔던 점</label><textarea id="rate-t" class="memo" style="min-height:80px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" type="button" id="rate-copy">평가 복사</button></div><p id="rate-msg" class="lbl" role="status"></p></section>`;
+}
+function bindRate(mode) {
+  let t = null;
+  document.querySelectorAll("#rate-seg button").forEach(b => b.onclick = () => { t = b.dataset.t; document.querySelectorAll("#rate-seg button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); });
+  $("rate-copy").onclick = async () => {
+    if (!t) { $("rate-msg").textContent = "먼저 S부터 F까지 하나를 골라 주세요."; return; }
+    const text = `[자정의 기압계 평가] ${mode} / ${t} / ${$("rate-t").value.trim() || "(의견 없음)"}`;
+    const all = store.get("mb-ratings") || []; all.push({ mode, t, note: $("rate-t").value.trim(), at: new Date().toISOString() }); store.set("mb-ratings", all);
+    try { await navigator.clipboard.writeText(text); $("rate-msg").textContent = "복사했습니다."; } catch (e) { $("rate-t").value = text; $("rate-t").select(); $("rate-msg").textContent = "자동 복사가 막혀 있어 위 칸에 적어 두었습니다. 직접 복사해 주세요."; }
+  };
+}
+
+/* ---------- 00:40 방송 재생 ---------- */
+const VOICE_LINE = "레이더 돔이다. 풍속 사십오 넘었다. 다들 내려오지 마라. 아침까지 내가 본다.";
+function playBroadcast() {
+  if (!SFX.ctx) sfxStart();
+  if (SFX.ctx && SFX.on) {
+    const c = SFX.ctx, t0 = c.currentTime, src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = SFX.white; src.loop = true; bp.type = "bandpass"; bp.frequency.value = 700; bp.Q.value = 0.6;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.3); g.gain.setValueAtTime(0.5, t0 + 8); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 9);
+    src.connect(bp).connect(g).connect(SFX.master); src.start(t0); src.stop(t0 + 9.1);
+  }
+  if (window.speechSynthesis && SFX.on) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(VOICE_LINE); u.lang = "ko-KR"; u.rate = 0.88; u.pitch = 0.55; speechSynthesis.speak(u); }
+  toast("♪ \"레이더 돔이다. 풍속 45 넘었다. 다들 내려오지 마라.\"");
+}
+
+/* =========================================================
+   태풍의 눈 재현 (1 단위 = 1km, 높이는 1.4배 과장)
+   기압장은 두 겹의 Holland(1980)형 분포, 바람은 그 경도풍이다. 관측소 표에 적힌 값은
+   게임 속 AWS·기압계 자료이고, 바닥 색과 바람 입자는 이 모델로 계산한다.
+   ========================================================= */
+const RC = { on: false, t: 300, play: true };
+const clockAt = t => { const m = (18 * 60 + Math.round(t)) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+function awsAt(t) {
+  const k = Math.min(AWS.length - 1.001, Math.max(0, (t - 300) / 10)), i = Math.floor(k), f = k - i;
+  return { v: AWS[i][2] + (AWS[i + 1][2] - AWS[i][2]) * f, d: AWS[Math.round(k)][1] };
+}
+const RECON_MARKS = [[332, "23:32", "소장의 음성 녹음", "T4"], [349, "23:49", "소장 카드 퇴실", "T3"], [400, "00:40", "구내방송"]];
+// 아직 모르는 기록의 시각은 재현 화면에도 드러내지 않는다
+const reconMarks = () => { const known = state.phase === "role" ? R.pub : state.phase === "play" ? cur().found : null; return RECON_MARKS.filter(m => !m[3] || !known || known.includes(m[3])); };
+const RECON_MODEL_GLSL = `
+float windAt(float r){ r = max(r, 0.5); float x1 = pow(${STORM.R1.toFixed(1)} / r, 2.0), x2 = ${STORM.R2.toFixed(1)} / r;
+  float g = 100.0 * (${(STORM.A1 * 2).toFixed(1)} * x1 * exp(-x1) + ${STORM.A2.toFixed(1)} * x2 * exp(-x2)) / 1.15;
+  float c = ${STORM.f.toExponential(3)} * r * 500.0; return ${STORM.red.toFixed(2)} * (sqrt(g + c * c) - c); }`;
+function buildRecon() {
+  const sc = RC.scene = new THREE.Scene(); sc.background = new THREE.Color(0x05090d); sc.fog = new THREE.FogExp2(0x05090d, 0.0035);
+  RC.orbit = { theta: 0.55, phi: 1.13, r: 92, target: new THREE.Vector3(0, 5, 0) };
+  RC.uC = { value: new THREE.Vector2() }; RC.uT = { value: 0 }; RC.uCam = { value: new THREE.Vector2(0, 1) }; RC.uCut = { value: 1 };
+  // 바닥: 풍속 색 + 거리 고리
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.ShaderMaterial({
+    uniforms: { uC: RC.uC, uT: RC.uT },
+    vertexShader: `varying vec2 vP; void main(){ vP = vec2(position.x, -position.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec2 vP; uniform vec2 uC; uniform float uT; ${RECON_MODEL_GLSL}
+      vec3 ramp(float k){ vec3 a = vec3(0.012, 0.03, 0.05), b = vec3(0.02, 0.17, 0.22), c = vec3(0.32, 0.36, 0.20), d = vec3(0.85, 0.42, 0.06);
+        return k < 0.33 ? mix(a, b, k / 0.33) : k < 0.7 ? mix(b, c, (k - 0.33) / 0.37) : mix(c, d, (k - 0.7) / 0.3); }
+      void main(){ float r = length(vP - uC); vec3 col = ramp(clamp(windAt(r) / 48.0, 0.0, 1.0)) * 0.26;
+        float s = length(vP), w = fwidth(s) * 1.2, q = abs(mod(s + 10.0, 20.0) - 10.0); col += (1.0 - smoothstep(0.0, w, q)) * 0.05 * step(5.0, s);
+        col *= 1.0 - smoothstep(90.0, 130.0, s); gl_FragColor = vec4(col, 1.0); }`,
+    extensions: { derivatives: true }
+  }));
+  floor.rotation.x = -Math.PI / 2; sc.add(floor);
+  // 구름: 눈벽, 나선 강수대, 상층 권운
+  const N = LOWQ ? 7000 : 15000, a = new Float32Array(N * 4), pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const u = rnd(); let r, th = rnd() * 6.2832, y, s;
+    if (u < 0.55) { y = Math.pow(rnd(), 0.8) * 20; r = 15.5 + y * 0.42 + Math.pow(rnd(), 1.7) * 9; s = 2.6 + rnd() * 2.6; }
+    else if (u < 0.88) { const arm = Math.floor(rnd() * 3), q = rnd(); r = 30 + q * 62; th = arm * 2.094 - Math.log(r / 30) * 2.4 + (rnd() - 0.5) * 0.5; y = rnd() * (12 - q * 6); s = 2.8 + rnd() * 3; }
+    else { r = 26 + rnd() * 58; y = 18.5 + rnd() * 2; s = 6 + rnd() * 5; }
+    a.set([r, th, y, s], i * 4);
+  }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); cg.setAttribute("aP", new THREE.BufferAttribute(a, 4));
+  RC.cloud = new THREE.Points(cg, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { uC: RC.uC, uT: RC.uT, uCam: RC.uCam, uCut: RC.uCut, uPx: { value: 600 }, map: { value: softTex() } },
+    vertexShader: `attribute vec4 aP; uniform vec2 uC, uCam; uniform float uT, uCut, uPx; varying float vA, vL; ${RECON_MODEL_GLSL}
+      void main(){ float w = windAt(max(aP.x, 24.0)) * 0.06 / max(aP.x, 24.0); float th = aP.y + w * uT;
+        vec2 o = vec2(cos(th), -sin(th)) * aP.x; vec3 p = vec3(o.x + uC.x, aP.z, o.y + uC.y);
+        float front = dot(o, uCam); float cut = uCut * smoothstep(-1.0, 5.0, front);
+        vA = (aP.z > 18.2 ? 0.035 : 0.20) * (1.0 - cut) * (1.0 - smoothstep(70.0, 95.0, aP.x)); vL = 0.35 + aP.z / 20.0 * 0.65;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = min(aP.w * uPx / -mv.z, 240.0); }`,
+    fragmentShader: `uniform sampler2D map; varying float vA, vL; void main(){ if (vA < 0.004) discard; float m = texture2D(map, gl_PointCoord).a; gl_FragColor = vec4(mix(vec3(0.012, 0.02, 0.028), vec3(0.20, 0.23, 0.25), vL * vL), m * vA); }`
+  })); RC.cloud.frustumCulled = false; sc.add(RC.cloud);
+  // 바람 입자
+  RC.nW = LOWQ ? 500 : 1100; RC.w = Array.from({ length: RC.nW }, () => reconSeed({}));
+  const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(RC.nW * 6), 3)); wg.setAttribute("color", new THREE.BufferAttribute(new Float32Array(RC.nW * 6), 3));
+  RC.lines = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); RC.lines.frustumCulled = false; sc.add(RC.lines);
+  // 관측소, 진로, 풍향 화살표
+  const st = new THREE.Group(); sc.add(st);
+  st.add(new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.9, 0.6, 20), new THREE.MeshBasicMaterial({ color: 0x6b7a72 })));
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 26, 8), new THREE.MeshBasicMaterial({ color: 0xffb547, transparent: true, opacity: 0.8 })); pin.position.y = 13; st.add(pin);
+  const tag = nameTag("가랑도 관측소", "#ffb547"); tag.scale.multiplyScalar(11); tag.position.y = 28; st.add(tag);
+  RC.arrow = new THREE.Group(); const am = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  RC.shaft = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 1), am); RC.shaft.position.set(0, 1.2, 0.5); RC.tip = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.4, 14), am); RC.tip.rotation.x = Math.PI / 2; RC.tip.position.y = 1.2;
+  RC.arrow.add(RC.shaft, RC.tip); sc.add(RC.arrow);
+  const L = 90 * Math.SQRT1_2, tr = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-L, 0.15, L), new THREE.Vector3(L, 0.15, -L)]), new THREE.LineDashedMaterial({ color: 0xa796e8, dashSize: 2, gapSize: 1.6 })); tr.computeLineDistances(); sc.add(tr);
+}
+function reconSeed(o) { const r = 3 + Math.sqrt(rnd()) * 75, th = rnd() * 6.2832; o.x = Math.cos(th) * r; o.z = Math.sin(th) * r; o.y = 0.5 + rnd() * 3; o.life = 1 + rnd() * 4; return o; }
+function openRecon() {
+  if (!G.ok) { toast("3D를 쓸 수 없는 환경이라 재현을 열 수 없다. 기압계 기록지의 그래프를 보자."); return; }
+  if (RC.on) return;
+  closeModal(); if (!RC.scene) buildRecon();
+  RC.on = true; RC.t = 300; RC.play = !reduceMotion; RC.main = G.orbit; G.orbit = RC.orbit; G.rRange = [34, 190]; G.orbit.r = Math.max(92, 70 / Math.min(1, G.camera.aspect));
+  if (G.composer) G.rp.scene = RC.scene;
+  document.body.classList.add("recon");
+  const el = $("recon"); el.hidden = false;
+  el.innerHTML = `<div class="rc-top"><div><h2>태풍 '가람'의 눈 통과</h2><p>바닥 색은 바람의 세기다. 어두우면 고요하고, 주황이면 초속 45미터 안팎이다. 보라 점선이 태풍 중심의 길이다.</p></div><button class="btn" id="rc-x">닫기</button></div>
+    <div class="rc-bot"><div class="rc-read"><span><small>시각</small><b id="rc-t"></b></span><span><small>기압</small><b id="rc-p"></b></span><span><small>풍속 · 풍향</small><b id="rc-w"></b></span><span><small>태풍 중심까지</small><b id="rc-d"></b></span></div>
+    <input type="range" id="rc-s" min="300" max="450" step="1" aria-label="재현 시각 23시부터 01시 30분">
+    <div class="row"><button class="btn primary" id="rc-play"></button>${reconMarks().map(m => `<button class="btn" data-t="${m[0]}">${m[1]} ${m[2]}</button>`).join("")}<button class="btn" id="rc-cut" aria-pressed="true">단면으로 보기</button></div>
+    <p class="rc-note">관측소 수치는 작중 관측 자료, 구름과 바람 분포는 기압 분포 모델로 계산한 모식도입니다. 높이는 1.4배 과장했습니다.</p></div>`;
+  $("rc-x").onclick = closeRecon;
+  $("rc-play").onclick = () => { if (RC.t >= 450) RC.t = 300; RC.play = !RC.play; reconUI(); };
+  $("rc-s").oninput = e => { RC.t = +e.target.value; RC.play = false; reconUI(); };
+  el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { RC.t = +b.dataset.t; RC.play = false; reconUI(); if (RC.t === 400) playBroadcast(); });
+  $("rc-cut").onclick = () => { RC.uCut.value = 1 - RC.uCut.value; $("rc-cut").setAttribute("aria-pressed", RC.uCut.value === 1); };
+  resize3D(); reconUI();
+}
+function closeRecon() {
+  RC.on = false; $("recon").hidden = true; document.body.classList.remove("recon"); G.orbit = RC.main; G.rRange = null; if (G.composer) G.rp.scene = G.scene; resize3D();
+  if (state.phase === "end") $("title").hidden = false;
+}
+function reconUI() {
+  const o = awsAt(RC.t);
+  $("rc-t").textContent = clockAt(RC.t); $("rc-p").textContent = baroAt(RC.t).toFixed(1) + " hPa"; $("rc-w").textContent = `${o.v.toFixed(1)} m/s ${o.v < 5 ? "거의 무풍" : o.d}`;
+  $("rc-d").textContent = Math.round(stormR(RC.t)) + " km"; $("rc-s").value = RC.t; $("rc-play").textContent = RC.play ? "멈춤" : "재생";
+}
+function reconFrame(dt, t) {
+  if (RC.play) { RC.t = Math.min(450, RC.t + dt * 4); if (RC.t >= 450) RC.play = false; reconUI(); }
+  const s = (RC.t - STORM.t0) * STORM.spd * Math.SQRT1_2; RC.uC.value.set(s, -s); // 남서에서 북동으로 (x=동, -z=북)
+  RC.uT.value = RC.t * 4 + (reduceMotion ? 0 : t * 4);
+  const o = G.orbit, c = G.camera; o.target.lerp(RC.tgt || (RC.tgt = new THREE.Vector3(0, 5, 0)), 0.1);
+  c.position.set(o.target.x + o.r * Math.sin(o.phi) * Math.sin(o.theta), o.target.y + o.r * Math.cos(o.phi), o.target.z + o.r * Math.sin(o.phi) * Math.cos(o.theta)); c.lookAt(o.target);
+  RC.uCam.value.set(Math.sin(o.theta), Math.cos(o.theta));
+  RC.cloud.material.uniforms.uPx.value = G.renderer.domElement.height / (2 * Math.tan(c.fov * Math.PI / 360));
+  const P = RC.lines.geometry.attributes.position, C = RC.lines.geometry.attributes.color;
+  RC.w.forEach((q, i) => {
+    const r = Math.hypot(q.x, q.z) || 1, v = modelWind(r), k = v * 0.06; // km/분
+    const tx = q.z / r, tz = -q.x / r; // 북반구 반시계
+    if (!reduceMotion) { q.x += tx * k * dt * 3; q.z += tz * k * dt * 3; q.life -= dt; if (q.life < 0) reconSeed(q); }
+    const f = Math.min(1, v / 46), x = q.x + s, z = q.z - s;
+    P.setXYZ(i * 2, x, q.y, z); P.setXYZ(i * 2 + 1, x - tx * k * 1.3, q.y, z - tz * k * 1.3);
+    C.setXYZ(i * 2, 0.25 + f, 0.35 + f * 0.6, 0.45 + f * 0.1); C.setXYZ(i * 2 + 1, 0, 0, 0);
+  }); P.needsUpdate = C.needsUpdate = true;
+  const w = awsAt(RC.t), len = Math.max(0.6, w.v * 0.4), to = { "남동": [-1, -1], "동": [-1, 0], "서": [1, 0], "북서": [1, 1] }[w.d];
+  RC.arrow.visible = !!to && w.v > 3.5; if (to) RC.arrow.rotation.y = Math.atan2(to[0], to[1]); RC.shaft.scale.z = len; RC.shaft.position.z = len / 2; RC.tip.position.z = len + 1;
+  sfxUpdate(Math.min(1, w.v / 46), t);
+  if (G.composer) { G.grade.uniforms.uTime.value = t; G.grade.uniforms.uFlash.value = 0; G.grade.uniforms.uExposure.value = 1.0; G.composer.render(dt); } else G.renderer.render(RC.scene, c);
+}
+
+/* =========================================================
+   역할극 모드 (4~6인): 플레이어가 용의자가 된다
+   ========================================================= */
+const ROLE_ROUNDS = [
+  { time: "07:00", wx: 1, min: 8, name: "첫 번째 조사", read: "오전 7시. 윤태석 소장이 위성 생중계로 진실을 말하기로 했던 시각입니다. 안테나는 꺾였고 화면은 까맣습니다. 해경 상황실은 헬기가 뜨는 정오까지 서로 떨어지지 말고, 증거를 모아 두라고 했습니다. 이 방에 있는 누군가가 그를 죽였습니다." },
+  { time: "09:00", wx: 5, min: 10, name: "두 번째 조사", read: "오전 9시. 바람이 초속 15미터 아래로 떨어져 관측노장 문이 열렸습니다. 잠겨 있던 장비와 기록도 하나둘 확인할 수 있게 되었습니다. 어젯밤을 감추고 싶은 사람에게는 지금이 마지막 기회일지도 모릅니다." },
+  { time: "11:00", wx: 9, min: 12, name: "마지막 조사", read: "오전 11시. 멀리 헬기가 이륙했다는 교신이 들어왔습니다. 예보실 단말의 접속 기록이 복구되었습니다. 한 시간 뒤면 누군가는 수갑을 차고 이 섬을 떠납니다." }
+];
+const ROLE_TIER = { E2: 2, F1: 2, F2: 2, O4: 2, D4: 2, M2: 2, C3: 3 };
+const ROLE_CAST = { 4: ["ksy", "bsw", "jmr", "ygl"], 5: ["ksy", "bsw", "jmr", "ygl", "ohn"], 6: ["ksy", "bsw", "jmr", "ygl", "ohn", "mrl"] };
+const ROLE_AP = { 4: 3, 5: 3, 6: 2 };
+const has = (R, id) => R.pub.includes(id);
+const ROLES = {
+  ksy: { book: "book-7k2m", open: "저는 선임예보관 강서윤입니다. 소장님께 예보를 배웠고, 이 섬까지 그분을 따라왔어요. 어젯밤에는 숙소에 있다가 자정 넘어 예보실에서 감사관님과 브리핑을 했습니다.",
+    past: ["2027년 9월 12일 새벽, 당신은 서른 살의 야간 당직 연구원이었다. 해수면온도 초기장을 하루 전 파일로 넣었다는 것을 새벽 3시, 재수정 런을 돌리고서야 알았다. 화면 속 진로가 서쪽으로 꺾였다. 서포항이었다. 당신은 3시 12분, 그 결과를 지웠다. 스물세 명이 죽었다.", "윤 소장은 5년 동안 그 책임을 혼자 졌다. 지난달 백업 테이프가 복원되면서 그는 당신이 한 일을 알게 되었다. 당신이 만든 AI 예보모델 '물마루'는 다음 달 국가모델이 될 예정이다."],
+    night: [["22:41", "소장의 메시지. '23시 20분. 돔으로 와라. 둘이서만 얘기하자.'"], ["23:18", "소장이 카드로 방풍문을 열었다. 당신은 바로 뒤따라 들어가 카드를 찍지 않았다."], ["23:40", "\"7시에 네 입으로 말해라. 아니면 내가 말한다.\" 정신을 차렸을 때 공구 가방의 황동 회전축이 손에 있었다. <b>당신이 윤태석을 죽였다.</b>"], ["23:49", "소장의 카드로 탑을 나왔다. 구름다리에서 비를 맞았다."], ["23:53", "예보실 2번 단말(FC-02)에 지문으로 로그인해, 녹음기 속 소장의 음성을 00시 40분 예약 방송으로 걸었다. 그때 당신은 감사관과 브리핑을 하고 있을 것이다."], ["23:58", "회전축을 씻어 장비실 부품 서랍에 넣었다."], ["00:15", "그 시간대의 바람 기록을 '통신장애 결측'으로 지웠다."], ["06:08", "민재호와 함께 시신을 발견하는 척하며 카드와 녹음기를 소장의 주머니에 돌려놓았다."]],
+    know: ["위험한 증거는 <b>예보실(단말 접속 기록)</b>, <b>통신실(방송 로그)</b>, <b>장비실(회전축)</b>, <b>소장실(태블릿과 금고)</b>에 있다.", "민재호에게서는 술 냄새가 났다. 어젯밤 제대로 깨어 있었는지 의심스럽다.", "백승우는 아침에 보일러실에 다녀왔다. 뭔가를 숨기고 있다."],
+    hide: "23시 09분부터 노트북은 꺼져 있었다. 왜 방에 없었냐고 물으면 '이틀을 못 자서 잠들었다'고 할 수 있다. 증거 카드를 쥐고 내놓지 않으면 제목이 모두에게 보인다. 숨길 것과 내줄 것을 골라라. 이 역할은 거짓말을 해도 된다.",
+    skill: ["회전축 버리기", "두 번째 조사부터. 아무도 장비실의 회전축을 찾지 못했다면 창밖으로 던진다. 빈 서랍 자국은 남는다."],
+    goals: [["체포되지 않는다", 6, (R, x) => x.end !== "caught" && x.end !== "confess"], ["금고 속 복원 보고서가 공개되지 않는다", 2, (R, x) => !has(R, "O3") && x.end !== "confess"], ["다른 사람이 단독으로 가장 많이 지목된다", 2, (R, x) => x.end === "wrong"], ["제 입으로 말한다 (마지막 선택에서 자백)", 7, (R, x) => x.end === "confess"]],
+    choice: ["헬기 소리가 가까워진다. 소장은 마지막까지 당신에게 직접 말할 기회를 주려 했다.", [["silent", "끝까지 침묵한다"], ["confess", "모두 앞에서 자백한다"]]],
+    ep: { silent: "강서윤은 창밖의 고요한 바다만 보았다. 눈 속의 하늘이 꼭 저랬다.", confess: "강서윤은 처음으로 그날 새벽 3시 12분에 대해 끝까지 말했다. 말을 마쳤을 때, 5년 만에 졸음이 왔다." } },
+  bsw: { book: "book-4t9q", open: "기상청 감사관 백승우요. 관측소 폐쇄 여부를 심사하러 왔을 뿐이오. 어젯밤엔 통신실에서 본청과 통화했고, 그 뒤로는 강 예보관과 예보실에 있었소.",
+    past: ["2027년 9월, 당신은 해양수산부 재난협력관이었다. 서포 바다축제를 앞두고 '태풍 경보 격상은 신중히 하라'는 메모를 보냈다. 다음 날 해일이 서포항을 덮쳤다. 당신은 한 번도 그 메모를 입 밖에 낸 적이 없다.", "당신은 메모 때문에 경보가 늦었다고 믿고 있다. 다른 이유가 있었을 거라고는 생각해 보지 못했다."],
+    night: [["19:12", "소장의 메일. '내일 7시 생중계에서 귀하의 메모를 공개합니다.'"], ["23:28", "통신실에서 본청 상황실과 위성전화를 시작했다. 00시 11분까지 끊지 않았다."], ["00:20", "예보실로 갔다. 강서윤이 먼저 와 있었는데 <b>머리카락이 젖어 있었다.</b> 숙소에서 예보실까지는 실내 복도인데도."], ["00:40", "소장의 방송을 들었다. 강 예보관은 브리핑 내내 손을 떨었다."], ["06:20", "모두 정신이 없을 때 보일러실에서 메모 원본을 태웠다."]],
+    know: ["통화 기록이 당신의 알리바이를 증명한다. 통신실에 남아 있을 것이다.", "강서윤의 젖은 머리와 떨리는 손은 당신만 보았다."],
+    hide: "메모와, 오늘 아침 보일러실에서 그것을 태운 일. 드러나면 살인범으로 몰리기 딱 좋다. 거짓말은 할 수 있지만, 스스로 밝히면 오히려 의심을 덜 수도 있다.",
+    skill: ["라이터 줍기", "두 번째 조사부터. 아무도 찾지 못했다면 보일러실에 떨어뜨린 라이터를 몰래 회수한다."],
+    goals: [["범인을 지목한다", 4, (R, x) => x.me.vote === "ksy"], ["알리바이 트릭을 맞힌다", 2, (R, x) => x.me.trick === "bcast"], ["타다 만 메모가 공개되지 않는다", 2, R => !has(R, "B1")], ["가장 많이 지목되지 않는다", 2, (R, x) => !x.top.includes("bsw")]],
+    choice: ["본청에 낼 감사 보고서의 마지막 장이 비어 있다. 2027년 9월 11일의 메모를 적을 것인가?", [["write", "메모에 대해 진술서를 쓴다"], ["bury", "끝까지 덮는다"]]],
+    ep: { write: "백승우는 감사 보고서 마지막 장에 자신의 이름을 피감사인으로 적었다.", bury: "백승우의 보고서에는 메모가 없었다. 그는 그 뒤로 보일러 냄새를 견디지 못했다." } },
+  jmr: { book: "book-5w8x", open: "관측 기술주임 민재호요. 이 섬에서 20년 일했소. 어젯밤 당직이었고… 정시마다 관측했소. 아침 6시 조금 넘어 강 예보관이랑 소장님을 발견한 것도 나요.",
+    past: ["당신은 소장을 20년 모셨다. 술에 취하면 그는 '재호야, 나는 죄가 많다'고 했다. 지난달 당신은 소장의 부탁으로 낡은 백업 테이프를 복구했다. 내용은 보지 못했다. 소장은 '이제 됐다'고만 했다."],
+    night: [["21:00", "소장이 풍속계 예비 회전축을 반출해 돔으로 올라갔다. 당신이 대장에 적었다. 1.8킬로그램짜리 황동 봉이다."], ["23:30", "소주를 마시고 장비실 간이침대에서 잠들었다. <b>당직을 서지 않았다. 방송도 듣지 못했다.</b>"], ["05:40", "깨어나 밤사이 관측야장 여섯 줄을 지어냈다. 바람 방향은 전부 '남동'으로 적었다."], ["06:08", "강서윤이 같이 가 보자고 해서 마스터카드로 방풍문을 열었다. 강서윤이 먼저 뛰어 들어가 맥을 짚더니 <b>소장의 재킷 주머니를 한참 더듬었다.</b>"]],
+    know: ["서랍에 있던 예비 회전축은 원래 두 개다. 하나는 소장이 들고 나갔고 반납은 없었다.", "바람은 야외 데이터로거에도 따로 기록된다. 관측노장이 열리면 확인할 수 있다.", "금고 번호는 모른다. 소장은 '평생 잊으면 안 되는 날로 바꿨다'고 했다."],
+    hide: "당직 중에 자고 야장을 날조한 일. 방송을 들었다고 말해 놓고 내용을 물으면 막힌다.",
+    skill: ["마스터카드", "한 번, 아직 열리지 않은 기록까지 포함해 원하는 방에서 카드를 뽑는다. 행동 1개를 쓴다."],
+    goals: [["범인을 지목한다", 4, (R, x) => x.me.vote === "ksy"], ["알리바이 트릭을 맞힌다", 2, (R, x) => x.me.trick === "bcast"], ["소주병과 야장이 공개되지 않는다", 2, R => !has(R, "E3")], ["기계는 거짓말을 안 한다: 데이터로거나 기압계 기록이 공개된다", 2, R => has(R, "F1") || has(R, "C1")]],
+    choice: ["책상 위에 당신이 지어낸 야장 여섯 줄이 펼쳐져 있다.", [["report", "날조했다고 스스로 신고한다"], ["quit", "아무 말 없이 사표를 쓴다"]]],
+    ep: { report: "민재호는 야장 여섯 줄에 붉은 줄을 긋고 '관측하지 않음'이라고 적었다. 20년 만에 처음으로 정직한 결측이었다.", quit: "민재호는 다음 배로 섬을 떠났다. 야장에는 있지도 않았던 남동풍이 아직 불고 있다." } },
+  ygl: { book: "book-9r3h", open: "윤가을입니다. 돌아가신 분의 딸이에요. 5년 만에 아버지를 만나러 어제 마지막 배로 들어왔어요. 밤에는 휴게실에 있었고, 00시 40분에 아버지 목소리를 들었어요.",
+    past: ["아버지는 하늬 이후 이 섬에 숨었다. 어머니 장례식에서도 바다만 보았다. 당신은 5년간 연락을 끊었다. 그저께 문자가 왔다. '꼭 와라. 할 말이 있다.'"],
+    night: [["22:10", "소장실에서 크게 싸웠다. 아버지는 췌장암 4기였다. 왜 이제야 말하냐고 소리를 질렀다."], ["22:40", "방을 나올 때 아버지는 <b>태블릿으로 누군가에게 메시지를 쓰고 있었다.</b>"], ["23:25", "숙소에서 울다가 휴게실로 갔다."], ["00:40", "아버지 목소리가 나왔다. '풍속 45 넘었다.' 창밖은 조용했던 것 같은데, 우느라 확신은 없다."]],
+    know: ["금고 번호는 원래 당신의 생일이었는데 하늬 이후 '평생 잊으면 안 되는 날'로 바뀌었다.", "아버지와 강서윤은 부녀처럼 가까웠다. 그런데 어제 저녁에는 둘이 눈도 마주치지 않았다.", "아버지가 조막례 할머니에게 무언가를 맡기는 것을 보았다."],
+    hide: "아버지와 싸운 일, 그리고 아버지의 병. 유산 이야기로 번질 수 있다. 병에 대해서는 세상이 아무렇게나 떠들게 두고 싶지 않다.",
+    skill: ["유족의 부탁", "두 번째 조사부터. 누군가 쥐고 있는 증거 하나를 골라 모두 앞에 공개하게 한다."],
+    goals: [["범인을 지목한다", 4, (R, x) => x.me.vote === "ksy"], ["알리바이 트릭을 맞힌다", 2, (R, x) => x.me.trick === "bcast"], ["아버지의 편지를 손에 넣거나 공개되게 한다", 2, (R, x) => has(R, "LTR") || x.me.hand.includes("LTR")], ["아버지의 진단서가 공개되지 않는다", 2, R => !has(R, "O1")]],
+    choice: ["아버지가 7시에 서려던 카메라가 아직 휴게실에 있다.", [["speak", "아버지 대신 카메라 앞에 선다"], ["keep", "아버지의 말은 혼자 간직한다"]]],
+    ep: { speak: "윤가을은 카메라 앞에서 스물세 사람의 이름을 하나씩 읽었다. 아버지가 하려던 일이 그것이었다고 믿었다.", keep: "윤가을은 구겨진 사진을 펴서 가방에 넣었다. 바닷가에서 목말을 태워 주던 사람이 거기 있었다." } },
+  ohn: { book: "book-2n6v", open: "다큐멘터리 PD 오한나예요. 오늘 아침 7시, 소장님 생중계를 찍기로 되어 있었어요. 어젯밤엔 휴게실에 있었고 00시 40분 방송도 거기서 들었어요.",
+    past: ["서포항에서 죽은 스물세 명 가운데 한 사람이 당신의 오빠 오한서다. 축제 무대를 철거하다 방파제에서 휩쓸렸다. 당신은 신분을 숨기고 왔다. 윤 소장은 5년 동안 거절하던 인터뷰를 먼저 청해 왔다. 당신은 그를 미워했고, 그의 증언이 필요했다."],
+    night: [["23:06", "소장실에 몰래 들어가 서류 43장을 찍었다. 금고는 열지 못했다. 거기에 <b>렌즈 캡을 떨어뜨렸다.</b>"], ["23:20", "휴게실로 돌아왔다. 가을은 23시 25분쯤 왔다."], ["00:40", "방송을 들었다. 직업병으로 소리를 기억한다. 목소리 뒤로 <b>거센 바람 소리</b>가 났다. 그때 휴게실 창문은 떨리지 않았다."]],
+    know: ["서류 속 소장의 메모에 '초기장'이라는 말이 여러 번 나왔다. 뜻은 모른다.", "강서윤에게 인터뷰를 청하자 2027년 이야기에서 얼굴이 하얘졌다."],
+    hide: "오빠의 일과 소장실에 몰래 들어간 일. 동기도 기회도 있어 보인다. 23시부터 20분 동안 자리를 비운 사실을 누가 말할지도 모른다.",
+    skill: ["몰래 촬영", "두 번째 조사부터. 누군가 쥐고 있는 증거 하나의 내용을 혼자 확인한다."],
+    goals: [["범인을 지목한다", 4, (R, x) => x.me.vote === "ksy"], ["알리바이 트릭을 맞힌다", 2, (R, x) => x.me.trick === "bcast"], ["금고 속 복원 보고서를 공개시킨다", 2, R => has(R, "O3")], ["백승우의 메모(메일 또는 타다 만 종이)를 공개시킨다", 2, R => has(R, "O5") || has(R, "B1")]],
+    choice: ["취재 테이프에는 모두의 거짓말이 담겨 있다. 방송에 어디까지 내보낼까?", [["all", "모두의 거짓말을 그대로 내보낸다"], ["names", "스물세 명의 이름만 내보낸다"]]],
+    ep: { all: "이듬해 봄 다큐가 방송되었다. 섬에 있던 사람 모두가 그 화면 속 자신을 오래 견뎌야 했다.", names: "이듬해 봄 다큐는 스물세 개의 이름으로 시작해 스물세 개의 이름으로 끝났다. 오한서는 열한 번째였다." } },
+  mrl: { book: "book-8c5j", open: "나는 조막례여. 이 관측소에서 밥을 삼십 년 했제. 어젯밤엔 휴게실이랑 주방에 있었고, 소장님 방송도 거기서 들었당께.",
+    past: ["소장이 섬에 쫓겨 오듯 왔을 때부터 그 양반 밥을 챙겼다. 사람들은 그를 욕했지만 당신은 그가 밥 한 술 못 뜨는 밤을 다 보았다. 어제 저녁 소장이 봉투를 맡겼다. '무슨 일 생기면 가을이 줘라. 7시가 지나고, 일이 다 끝나 갈 때.' 봉투는 봉해져 있다."],
+    night: [["23:05", "오한나가 화장실에 간다더니 한참 안 왔다."], ["23:30", "강서윤 방에 라면을 가져갔다. <b>불은 꺼져 있고 대답이 없었다.</b> 문 앞에 두고 왔다. 주방 칠판에도 적어 두었다."], ["00:40", "소장 목소리를 듣고 다들 한시름 놓았다."], ["06:20", "백승우가 보일러실에 들어갔다 나왔는데 손에서 탄내가 났다."]],
+    know: ["아침에 보니 라면은 그대로 불어 있었다.", "오한나와 백승우가 숨기는 일을 하나씩 알고 있다. 언제 말할지는 당신이 정한다."],
+    hide: "소장이 맡긴 편지. 뜯어보지 않았다. 소장의 당부대로 마지막 조사 전에는 가을에게도 주지 않는다.",
+    skill: ["섬사람의 발", "한 번, 이번 차례에 행동을 1개 더 얻는다."],
+    goals: [["범인을 지목한다", 4, (R, x) => x.me.vote === "ksy"], ["알리바이 트릭을 맞힌다", 2, (R, x) => x.me.trick === "bcast"], ["소장의 편지를 가을에게 전한다", 2, R => R.letterGiven], ["가을이 가장 많이 지목되지 않는다", 2, (R, x) => !x.top.includes("ygl")]],
+    choice: ["관측소는 곧 문을 닫을지도 모른다. 밥 먹을 사람도 줄었다.", [["stay", "섬에 남는다"], ["leave", "뭍으로 나간다"]]],
+    ep: { stay: "조막례는 그날 저녁에도 밥을 지었다. 한 그릇은 소장실 책상 위에 두었다.", leave: "조막례는 헬기에 솥 하나를 싣고 섬을 떠났다. 삼십 년 만에 남이 해 준 밥을 먹었다." } }
+};
+const ROLE_KEY = "mb-role-1";
+let R = null, roleTick = null;
+const seatOf = sid => R.seats.find(s => s.sid === sid);
+const isSeat = sid => !!seatOf(sid);
+const roleSave = () => R && store.set(ROLE_KEY, R);
+const holderOf = id => R.seats.find(s => s.hand.includes(id));
+
+function newRole(names, sids) {
+  const cast = ROLE_CAST[names.length];
+  return { seats: names.map((name, i) => ({ name, sid: sids[i], hand: sids[i] === "mrl" ? ["LTR"] : [], ap: 0, used: false, safeTry: 0, vote: null, trick: null, choice: null })),
+    npc: SUSPECTS.map(s => s.id).filter(id => !cast.includes(id)), round: 0, stage: "read", i: 0, pub: [], gone: [], testi: [], disposed: false, sealed: cast.includes("mrl"), letterGiven: false, pos: {}, left: 0 };
+}
+function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startRole() {
+  const n = setup.rn, names = setup.rnames.slice(0, n).map((x, i) => (x || "").trim() || `참가자${i + 1}`);
+  R = newRole(names, setup.pick === "random" ? shuffled(ROLE_CAST[n]) : ROLE_CAST[n].slice());
+  enterRole();
+}
+function resumeRole() { R = store.get(ROLE_KEY); if (R) enterRole(); }
+function enterRole() {
+  state.players = []; state.log = []; state.phase = "role"; state.winners = [];
+  $("title").hidden = true; renderLog(); roleGo();
+}
+// 해당 방에서 지금 뽑을 수 있는 카드
+function roleDeck(room, tier = R.round + 1) {
+  const out = CLUES.filter(c => c.room === room && !c.safe && (ROLE_TIER[c.id] || 1) <= tier).map(c => c.id === "E2" && R.disposed ? "E2x" : c.id);
+  if (room === "lounge" && R.npc.includes("mrl") && tier >= 3) out.push("LTR");
+  return out.filter(id => !R.pub.includes(id) && !R.gone.includes(id) && !holderOf(id));
+}
+function roleDraw(seat, room, tier) {
+  const d = roleDeck(room, tier); if (!d.length || seat.ap < 1) return null;
+  const id = d[Math.floor(Math.random() * d.length)]; seat.ap--; seat.hand.push(id); R.pos[seat.sid] = room; return id;
+}
+function rolePublish(id) { const h = holderOf(id); if (!h || (id === "LTR" && R.sealed)) return false; h.hand = h.hand.filter(x => x !== id); R.pub.push(id); return true; }
+function roleGive(from, id, toSid) {
+  if (id === "LTR" && R.sealed && (toSid !== "ygl" || R.round < 2)) return false;
+  from.hand = from.hand.filter(x => x !== id); seatOf(toSid).hand.push(id);
+  if (id === "LTR" && toSid === "ygl") { R.sealed = false; if (from.sid === "mrl") R.letterGiven = true; }
+  return true;
+}
+const roleWithheld = except => R.seats.flatMap(s => s === except ? [] : s.hand.filter(id => !(id === "LTR" && R.sealed)).map(id => ({ id, s })));
+const roleKnow = seat => { const k = new Set(["heard_broadcast", "safe_seen", ...R.pub, ...R.testi.map(t => "T:" + t), ...(seat ? seat.hand : [])]); return { know: k }; };
+function roleResult() {
+  const cnt = {}; R.seats.forEach(s => { cnt[s.vote] = (cnt[s.vote] || 0) + 1; });
+  const mx = Math.max(...Object.values(cnt)), top = Object.keys(cnt).filter(k => cnt[k] === mx), k = seatOf("ksy");
+  const end = k.choice === "confess" ? "confess" : top.length > 1 ? "tie" : top[0] === "ksy" ? "caught" : "wrong";
+  return { cnt, top, end };
+}
+function roleScore(seat, res) { const x = Object.assign({ me: seat }, res); return ROLES[seat.sid].goals.map(([t, p, f]) => ({ t, p, ok: !!f(R, x) })); }
+
+/* ---------- 역할극 화면 ---------- */
+const seatChip = s => `${avatar(SUS[s.sid])}<span><div class="nm">${esc(s.name)}</div><div class="rl">${SUS[s.sid].name} · ${SUS[s.sid].role.split(" · ")[0]}</div></span>`;
+function handoff(s, what, go) {
+  openModal(`<div class="handoff"><div class="lbl">${what}</div>${avatar(SUS[s.sid])}<div class="big">${esc(s.name)} 님에게 기기를 넘겨 주세요</div><p style="color:var(--muted)">배역은 ${SUS[s.sid].name}입니다. 다른 분들은 화면을 보지 마세요.</p><button class="btn primary" id="go">${esc(s.name)} 본인입니다</button></div>`, { closable: false });
+  $("go").onclick = () => { closeModal(); go(); };
+}
+function bookHTML(sid) {
+  const b = ROLES[sid], s = SUS[sid];
+  return `<div class="q-head">${avatar(s)}<div><h2>${s.name}</h2><div class="rl">${s.role}</div></div></div><p class="lbl">나만 보는 설정서 · 소리 내어 읽지 마세요</p>
+    <div class="prose book"><h3>지나온 일</h3>${b.past.map(p => `<p>${p}</p>`).join("")}<h3>어젯밤</h3><ol class="timeline">${b.night.map(([t, d]) => `<li><time>${t}</time><span>${d}</span></li>`).join("")}</ol>
+    <h3>나만 아는 것</h3><ul>${b.know.map(k => `<li>${k}</li>`).join("")}</ul><h3>숨기고 싶은 것</h3><p>${b.hide}</p>
+    <h3>목표</h3><table class="goals">${b.goals.map(([t, p]) => `<tr><td>${t}</td><td>${p}점</td></tr>`).join("")}</table>
+    <h3>특기 · ${b.skill[0]}</h3><p>${b.skill[1]} 게임 중 한 번만 쓸 수 있다.</p><h3>자기소개 예시</h3><p class="lead">"${b.open}"</p></div>`;
+}
+const canShareBook = () => /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const bookURL = sid => location.origin + location.pathname + "#" + ROLES[sid].book;
+function qrSVG(text) { if (!window.qrcode) return ""; const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); }
+
+function roleGo() {
+  clearInterval(roleTick); roleSave();
+  state.round = R.stage === "vote" || R.stage === "end" ? 10 : ROLE_ROUNDS[R.round].wx;
+  renderHUD(); renderPanel(); sync3D(true);
+  const s = R.seats[R.i];
+  if (R.stage === "read") return roleRead(s);
+  if (R.stage === "intro") return openModal(`<h2>자기소개</h2><div class="prose"><p>돌아가며 배역의 이름으로 자신을 소개합니다. 어젯밤 어디에 있었는지도 말해 주세요. 거짓말을 해도 됩니다.</p></div><div class="people">${R.seats.map(x => `<div class="person">${seatChip(x)}</div>`).join("")}</div>
+      ${R.npc.length ? `<p class="locked-note">${R.npc.map(id => SUS[id].name).join(", ")}은(는) 참가자가 없는 인물입니다. 조사 차례에 질문할 수 있고, 증언은 모두에게 공개됩니다. 이들은 자신이 본 것을 말하며, 범인이 아닙니다.</p>` : ""}
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="go">첫 번째 조사 시작</button></div>`, { closable: false }), $("go").onclick = () => { closeModal(); R.stage = "event"; roleGo(); };
+  if (R.stage === "event") {
+    const e = ROLE_ROUNDS[R.round];
+    openModal(`<div class="lbl">${e.time} · ${e.name}</div><h2>모두에게 소리 내어 읽어 주세요</h2><div class="prose"><p class="lead">${e.read}</p></div><div class="row"><button class="btn primary" id="go">조사 시작</button></div>`, { closable: false });
+    $("go").onclick = () => { closeModal(); R.seats.forEach(x => { x.ap = ROLE_AP[R.seats.length]; x.safeTry = 1; }); R.stage = "turn"; R.i = 0; roleGo(); };
+    return;
+  }
+  if (R.stage === "turn") { R.open = false; renderPanel(); return handoff(roleTurnSeat(), `${ROLE_ROUNDS[R.round].name} ${R.i + 1}/${R.seats.length}`, () => { R.open = true; renderPanel(); }); }
+  if (R.stage === "talk") { R.open = false; renderPanel(); roleTimer(); return; }
+  if (R.stage === "vote") return handoff(s, `마지막 지목 ${R.i + 1}/${R.seats.length}`, () => roleVote(s));
+  if (R.stage === "end") return roleEnd();
+}
+// 라운드마다 시작하는 사람이 바뀐다
+const roleTurnSeat = () => R.seats[(R.i + R.round) % R.seats.length];
+function roleRead(s) {
+  if (R.i === 0 && !R.told) {
+    openModal(roleRulesHTML() + `<div class="row"><button class="btn primary" id="go">설정서 나눠 읽기</button></div>`, { wide: true, closable: false });
+    $("go").onclick = () => { R.told = true; closeModal(); roleRead(s); }; return;
+  }
+  const next = () => { R.i++; if (R.i >= R.seats.length) { R.i = 0; R.stage = "intro"; } roleGo(); };
+  handoff(s, `설정서 ${R.i + 1}/${R.seats.length}`, () => {
+    const share = canShareBook();
+    openModal(`${share ? `<div class="qr"><div class="qr-c">${qrSVG(bookURL(s.sid))}</div><div><b>내 휴대폰으로 읽기</b><p>QR을 찍으면 이 설정서만 열립니다. 찍은 뒤 바로 다음 사람에게 넘기면 모두가 동시에 읽을 수 있습니다.</p></div></div>` : ""}${bookHTML(s.sid)}<div class="row" style="margin-top:14px"><button class="btn primary" id="done">다 읽었습니다. 다음 사람에게</button></div>`, { wide: true, closable: false });
+    $("done").onclick = () => { closeModal(); next(); };
+  });
+}
+function roleRulesHTML() {
+  return `<h2>역할극 진행 방법</h2><div class="prose"><p>여러분은 관측소에 남은 사람들이고, <b>이 중 한 명이 범인</b>입니다. 범인도 자기가 범인인 것을 압니다. 진행자는 필요 없습니다. 화면이 순서를 안내합니다.</p>
+    <p><b>1. 설정서.</b> 각자 자기 비밀과 목표를 혼자 읽습니다. 목표 점수는 사람마다 다릅니다.</p>
+    <p><b>2. 조사와 토론 세 번.</b> 차례가 오면 혼자 화면을 보고 방에서 증거 카드를 뽑습니다. 내용은 공개해도 되고 쥐고 있어도 됩니다. 다만 토론이 시작되면 <b>쥐고 있는 카드의 제목이 모두에게 보입니다.</b> 둘이서만 하는 밀담도 됩니다.</p>
+    <p><b>3. 지목.</b> 각자 비밀리에 범인을 지목하고 마지막 선택을 합니다. 단독 최다 득표자가 체포됩니다. 동점이면 아무도 체포되지 않습니다.</p>
+    <p><b>거짓말.</b> 누구나 거짓말을 할 수 있지만, 카드에 적힌 내용을 지어내서 읽을 수는 없습니다. 설정서 화면을 남에게 보여 주지 마세요.</p><p>모두 합쳐 90분 정도로 설계했습니다.</p></div>`;
+}
+function rolePanel() {
+  const P = $("panel");
+  if (R.stage === "turn" && R.open) return rolePrivate(P, roleTurnSeat());
+  if (R.stage !== "talk") { P.innerHTML = `<div class="room"><div class="lbl">역할극</div><h2>${ROLE_ROUNDS[R.round].name}</h2></div><button class="btn" id="r-next">계속</button>`; $("r-next").onclick = roleGo; return; }
+  const wh = roleWithheld();
+  P.innerHTML = `<div class="room"><div class="lbl">${ROLE_ROUNDS[R.round].time} · 모두 함께 보는 화면</div><h2>${ROLE_ROUNDS[R.round].name} 토론</h2></div>
+    <div class="timer"><b id="r-time"></b><button class="btn" id="r-tgl"></button></div>
+    ${reconReady(R.pub) ? `<button class="btn" id="r-recon">태풍의 눈 통과 재현 보기</button>` : ""}
+    <div><div class="lbl">공개된 증거 ${R.pub.length}</div><div class="list" style="margin-top:6px">${R.pub.map(id => clueItem(id)).join("") || `<p class="empty">아직 아무도 증거를 내놓지 않았다.</p>`}</div></div>
+    <div><div class="lbl">누군가 쥐고 있는 증거 ${wh.length}</div><div class="held">${wh.map(w => `<div>${avatar(SUS[w.s.sid])}<span><b>${SUS[w.s.sid].name}</b>${CLUE[w.id].title}</span></div>`).join("") || `<p class="empty">없다.</p>`}</div></div>
+    ${R.testi.length ? `<div><div class="lbl">공개 증언</div>${R.testi.map(testiHTML).join("")}</div>` : ""}
+    <div><div class="lbl">내 카드와 설정서 (혼자 보기)</div><div class="people" style="margin-top:6px">${R.seats.map((s, i) => `<button class="person" data-i="${i}">${seatChip(s)}<span class="cost lbl">${s.hand.length}장</span></button>`).join("")}</div></div>
+    <button class="btn primary" id="r-end">${R.round < 2 ? "토론 마치고 다음 조사로" : "토론 마치고 범인 지목으로"}</button>`;
+  bindClueItems(P);
+  if ($("r-recon")) $("r-recon").onclick = openRecon;
+  P.querySelectorAll(".person").forEach(b => b.onclick = () => { const s = R.seats[+b.dataset.i]; handoff(s, "내 카드 보기", () => roleHand(s)); });
+  $("r-tgl").onclick = () => { R.run = !R.run; roleTimer(); };
+  $("r-end").onclick = () => { openModal(`<h2>토론을 마칠까요?</h2><div class="prose"><p>${R.round < 2 ? "다음 조사로 넘어갑니다." : "이제 카드를 공개할 수 없고, 한 명씩 범인을 지목합니다."}</p></div><div class="row"><button class="btn primary" id="y">마치기</button><button class="btn" id="n">더 이야기하기</button></div>`); $("n").onclick = closeModal; $("y").onclick = () => { closeModal(); R.i = 0; R.run = false; if (R.round < 2) { R.round++; R.stage = "event"; } else R.stage = "vote"; roleGo(); }; };
+  roleTimerUI();
+}
+const reconReady = ids => ids.includes("C1") || ids.includes("F1");
+const clueItem = id => `<button class="item" data-c="${id}"><span class="meta">${KIND[CLUE[id].kind]}</span><span>${CLUE[id].title}</span></button>`;
+const testiHTML = k => { const [sid, tid] = k.split(":"), t = TOPICS[sid].find(x => x.id === tid); return `<div class="said"><div class="q"><b style="color:${SUS[sid].color}">${SUS[sid].name}</b> · ${t.q}</div><div class="a">${t.a}</div></div>`; };
+function bindClueItems(el, back) { el.querySelectorAll(".item[data-c]").forEach(b => b.onclick = () => { openModal(clueCard(CLUE[b.dataset.c]) + `<div class="row" style="margin-top:14px"><button class="btn" id="bk">${back ? "돌아가기" : "닫기"}</button></div>`, { wide: true, onClose: back }); $("bk").onclick = closeModal; }); }
+function roleTimer() { clearInterval(roleTick); if (R.run) roleTick = setInterval(() => { if (R.left > 0) R.left--; if (R.left === 0) { R.run = false; clearInterval(roleTick); toast("토론 시간이 끝났다. 마저 정리하고 다음으로 넘어가자."); } roleTimerUI(); if (R.left % 10 === 0) roleSave(); }, 1000); roleTimerUI(); }
+function roleTimerUI() { if (!$("r-time")) return; $("r-time").textContent = `${Math.floor(R.left / 60)}:${String(R.left % 60).padStart(2, "0")}`; $("r-tgl").textContent = R.run ? "잠시 멈춤" : "시간 재기"; }
+
+function rolePrivate(P, s) {
+  const npcs = R.npc;
+  P.innerHTML = `<div class="who">${avatar(SUS[s.sid])}<span class="who-name">${esc(s.name)} · ${SUS[s.sid].name}</span><span class="ap" aria-label="남은 행동 ${s.ap}개">${Array.from({ length: Math.max(s.ap, ROLE_AP[R.seats.length]) }, (_, i) => `<i class="${i < s.ap ? "on" : ""}"></i>`).join("")}</span></div>
+    <p class="empty" style="margin:0">혼자 보는 화면입니다. 방을 누르면 행동 1개로 증거 카드를 한 장 뽑습니다.</p>
+    <div class="map">${ROOM_IDS.map(id => { const n = roleDeck(id).length, r = ROOMS[id]; return `<button class="cell ${n && s.ap ? "adj" : "locked"}" data-room="${id}" style="grid-column:${r.col + 1};grid-row:${r.row + 1}" ${n && s.ap ? "" : "disabled"}><span>${r.short}</span><span class="lbl">${id === "field" && R.round < 1 ? "09시부터" : n ? n + "장" : "없음"}</span></button>`; }).join("")}</div>
+    <div class="row"><button class="btn" id="p-hand">내 카드 ${s.hand.length}장</button><button class="btn" id="p-book">설정서</button></div>
+    ${R.round > 0 && !has(R, "O3") && !holderOf("O3") ? `<button class="btn" id="p-safe" ${s.safeTry ? "" : "disabled"}>소장실 금고 열어 보기 <span class="cost">차례마다 1번</span></button>` : ""}
+    ${npcs.length ? `<div><div class="lbl" style="margin-bottom:6px">질문하기 · 행동 1 · 대답은 모두에게 공개</div><div class="people">${npcs.map(id => `<button class="person" data-n="${id}" ${s.ap ? "" : "disabled"}>${avatar(SUS[id])}<span><div class="nm">${SUS[id].name}</div><div class="rl">${SUS[id].role}</div></span></button>`).join("")}</div></div>` : ""}
+    ${skillBtn(s)}
+    <button class="btn ${s.ap ? "" : "primary"}" id="p-end">차례 마치기</button>`;
+  P.querySelectorAll(".cell:not(:disabled)").forEach(b => b.onclick = () => roleGot(s, roleDraw(s, b.dataset.room)));
+  P.querySelectorAll("[data-n]").forEach(b => b.onclick = () => roleAsk(s, b.dataset.n));
+  $("p-hand").onclick = () => roleHand(s);
+  $("p-book").onclick = () => openModal(bookHTML(s.sid), { wide: true });
+  if ($("p-safe")) $("p-safe").onclick = () => roleSafe(s);
+  bindSkill(s);
+  $("p-end").onclick = () => { closeModal(); R.i++; if (R.i >= R.seats.length) { R.i = 0; R.stage = "talk"; R.left = ROLE_ROUNDS[R.round].min * 60; R.run = false; } roleGo(); };
+}
+function roleGot(s, id) {
+  if (!id) return; roleSave(); renderPanel(); sync3D();
+  openModal(clueCard(CLUE[id]) + `<div class="row" style="margin-top:14px"><button class="btn primary" id="keep">쥐고 있기</button><button class="btn" id="pub">토론 때 바로 공개하기</button></div>`, { closable: false });
+  $("keep").onclick = closeModal; $("pub").onclick = () => { rolePublish(id); closeModal(); roleSave(); renderPanel(); };
+}
+function roleAsk(s, sid) {
+  const k = roleKnow(s), av = TOPICS[sid].filter(t => t.id !== "letter" && t.id !== "safe" && !R.testi.includes(`${sid}:${t.id}`) && meets(k, t));
+  openModal(`<div class="q-head">${avatar(SUS[sid])}<div><h2>${SUS[sid].name}</h2><div class="rl">${SUS[sid].role}</div></div></div><div class="topics">${av.map(t => `<button class="topic" data-t="${t.id}"><span>${t.q}</span></button>`).join("") || `<p class="empty">지금은 더 물어볼 것이 없다.</p>`}</div>`);
+  document.querySelectorAll(".topic").forEach(b => b.onclick = () => { if (s.ap < 1) return; s.ap--; R.testi.push(`${sid}:${b.dataset.t}`); roleSave(); renderPanel(); openModal(testiHTML(`${sid}:${b.dataset.t}`)); });
+}
+function roleSafe(s) {
+  openModal(`<h2>벽 금고</h2><div class="prose"><p>'하늬' 진로도 옆의 작은 금고. 소장은 '평생 잊으면 안 되는 날'로 번호를 바꿨다고 한다.</p></div><form id="safe-f" style="display:grid;justify-items:center;gap:12px"><input id="safe-code" class="safe-in" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="금고 비밀번호 4자리"><button class="btn primary">열기</button></form>`);
+  $("safe-f").onsubmit = e => { e.preventDefault(); s.safeTry = 0; if ($("safe-code").value.trim() === SAFE_CODE) { s.hand.push("O3"); roleGot(s, "O3"); } else { closeModal(); toast("열리지 않는다. 다음 차례에 다시 해 보자."); roleSave(); renderPanel(); } };
+}
+function roleHand(s) {
+  const others = R.seats.filter(x => x !== s);
+  openModal(`<h2>${SUS[s.sid].name}의 카드</h2><p class="empty">공개하면 모두가 볼 수 있고 되돌릴 수 없다. 밀담 상대에게는 카드를 건넬 수도 있다.</p>
+    ${s.hand.map(id => { const sealed = id === "LTR" && R.sealed; return `<div class="hand-row">${sealed ? `<div class="item"><span class="meta">봉인된 봉투</span><span>소장이 맡긴 편지. 마지막 조사부터 가을에게만 전할 수 있다.</span></div>` : clueItem(id)}
+      <div class="row">${sealed ? "" : `<button class="btn" data-pub="${id}">공개</button>`}<label class="give"><span class="sr">건넬 사람</span><select data-give="${id}"><option value="">건네기…</option>${others.filter(o => !sealed || (o.sid === "ygl" && R.round === 2)).map(o => `<option value="${o.sid}">${SUS[o.sid].name}에게</option>`).join("")}</select></label></div></div>`; }).join("") || `<p class="empty">가진 카드가 없다.</p>`}
+    <div class="row" style="margin-top:14px"><button class="btn" id="h-book">설정서 다시 읽기</button>${R.stage === "talk" ? skillBtn(s) : ""}<button class="btn primary" id="h-x">화면 덮기</button></div>`, { wide: true, closable: false });
+  const again = () => { roleSave(); renderPanel(); roleHand(s); };
+  bindClueItems($("modal"), () => roleHand(s));
+  document.querySelectorAll("[data-pub]").forEach(b => b.onclick = () => { rolePublish(b.dataset.pub); again(); });
+  document.querySelectorAll("[data-give]").forEach(b => b.onchange = () => { if (b.value) { roleGive(s, b.dataset.give, b.value); again(); } });
+  $("h-book").onclick = () => openModal(bookHTML(s.sid), { wide: true, onClose: () => roleHand(s) });
+  $("h-x").onclick = closeModal; if (R.stage === "talk") bindSkill(s);
+}
+/* 특기 */
+function skillOK(s) {
+  if (s.used) return false;
+  if (s.sid === "mrl") return R.stage === "turn";
+  if (s.sid === "jmr") return R.stage === "turn" && s.ap > 0;
+  if (R.round < 1) return false;
+  if (s.sid === "ksy") return !R.disposed && !holderOf("E2") && !has(R, "E2");
+  if (s.sid === "bsw") return !holderOf("B2") && !has(R, "B2");
+  return roleWithheld(s).length > 0;
+}
+const skillBtn = s => `<button class="btn" id="p-skill" ${skillOK(s) ? "" : "disabled"}>특기 · ${ROLES[s.sid].skill[0]}${s.used ? " (사용함)" : ""}</button>`;
+function bindSkill(s) {
+  if (!$("p-skill")) return;
+  $("p-skill").onclick = () => {
+    const [n, d] = ROLES[s.sid].skill, wh = roleWithheld(s);
+    const body = s.sid === "ohn" || s.sid === "ygl" ? `<div class="topics">${wh.map((w, i) => `<button class="topic" data-w="${i}"><span>${SUS[w.s.sid].name} · ${CLUE[w.id].title}</span></button>`).join("")}</div>`
+      : s.sid === "jmr" ? `<div class="topics">${ROOM_IDS.filter(r => roleDeck(r, 3).length).map(r => `<button class="topic" data-r="${r}"><span>${ROOMS[r].short} · ${roleDeck(r, 3).length}장</span></button>`).join("")}</div>`
+      : `<div class="row"><button class="btn primary" id="sk-go">쓰기</button></div>`;
+    openModal(`<h2>${n}</h2><div class="prose"><p>${d}</p></div>${body}`);
+    document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = wh[+b.dataset.w]; s.used = true; if (s.sid === "ygl") rolePublish(w.id); roleSave(); renderPanel(); openModal(`${s.sid === "ygl" ? `<p class="lbl" style="margin-bottom:10px">모두에게 공개되었다.</p>` : ""}${clueCard(CLUE[w.id])}`, { wide: true }); });
+    document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { s.used = true; roleGot(s, roleDraw(s, b.dataset.r, 3)); });
+    if ($("sk-go")) $("sk-go").onclick = () => { s.used = true; if (s.sid === "ksy") R.disposed = true; if (s.sid === "bsw") R.gone.push("B2"); if (s.sid === "mrl") s.ap++; closeModal(); roleSave(); renderPanel(); toast({ ksy: "회전축이 파도 속으로 사라졌다.", bsw: "라이터를 주머니에 넣었다.", mrl: "행동이 하나 늘었다." }[s.sid]); };
+  };
+}
+function roleVote(s) {
+  const b = ROLES[s.sid], trick = ACCUSE.find(q => q.id === "trick"), radio = (n, v, l) => `<label class="opt"><input type="radio" name="${n}" value="${v}" required><span>${l}</span></label>`;
+  openModal(`<h2>${SUS[s.sid].name}의 마지막 선택</h2><form id="v-f" class="acc"><fieldset><legend>범인으로 지목할 사람</legend><div class="opts">${SUSPECTS.filter(x => x.id !== s.sid && isSeat(x.id)).map(x => radio("vote", x.id, x.name)).join("")}</div></fieldset>
+    ${s.sid === "ksy" ? "" : `<fieldset><legend>범인은 알리바이를 어떻게 만들었나</legend><div class="opts">${trick.opts.map(([v, l]) => radio("trick", v, l)).join("")}</div></fieldset>`}
+    <fieldset><legend>나의 선택</legend><p>${b.choice[0]}</p><div class="opts">${b.choice[1].map(([v, l]) => radio("choice", v, l)).join("")}</div></fieldset><button class="btn primary" type="submit">정했습니다</button></form>`, { wide: true, closable: false });
+  $("v-f").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); s.vote = f.get("vote"); s.trick = f.get("trick"); s.choice = f.get("choice"); closeModal(); R.i++; if (R.i >= R.seats.length) R.stage = "end"; roleGo(); };
+}
+const ROLE_END = {
+  caught: () => ["바람이 멎은 하늘에서", `12시 4분, 헬기가 내렸다. 여러 손가락이 같은 사람을 가리키고 있었다. 강서윤은 오래 바다를 보다가 말했다. "저는 예보관인데요. 그 시각에 눈이 지나간다는 걸, 제 손으로 써 놓고도 잊었어요." 바람이 멎은 하늘 아래에서 죽은 사람이 강풍을 말하고 있었다.`],
+  confess: () => ["7시의 약속", `헬기 소리가 들리기 시작했을 때 강서윤이 먼저 일어섰다. "제가 했어요. 5년 전에도, 어젯밤에도요." 소장이 원했던 것은 그 한마디였다. 다섯 시간 늦은, 그러나 제 입으로 한 말이었다.`],
+  wrong: x => ["잘못 읽은 진로", `12시 4분, 해경은 ${SUS[x.top[0]].name}에게 수갑을 채웠다. ${SUS[x.top[0]].name}은(는) 끝까지 아니라고 했다. 강서윤은 헬기에 오르며 바다를 한 번 돌아보았다. 한 달 뒤 물마루는 국가모델이 되었다. 5년 전처럼 이번에도 예보는 빗나갔고, 아무도 고쳐 말하지 않았다.`],
+  tie: () => ["결측", `12시 4분, 헬기가 내렸지만 누구도 같은 이름을 말하지 못했다. 보고서의 범인 칸에는 '확인 불가'라고 적혔다. 지워진 90분의 바람 기록처럼, 그날 밤도 결측으로 남았다.`]
+};
+function roleEnd() {
+  const res = roleResult(), [h, t] = ROLE_END[res.end](res), rows = R.seats.map(s => { const g = roleScore(s, res); return { s, g, sum: g.reduce((a, q) => a + (q.ok ? q.p : 0), 0) }; }), best = Math.max(...rows.map(r => r.sum));
+  clearInterval(roleTick); store.del(ROLE_KEY); state.phase = "end"; renderHUD(); renderPanel(); sync3D();
+  const T = $("title"); T.hidden = false;
+  T.innerHTML = `<div class="t-wrap end" style="max-width:820px"><div class="lbl">역할극 · 결말</div><h1>${h}</h1><div class="prose"><p class="lead">${t}</p></div>
+    <h3>지목 결과</h3><p>${Object.entries(res.cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${SUS[k].name} ${n}표`).join(" · ")}. 범인은 <b>강서윤</b>, 연기한 사람은 ${esc(seatOf("ksy").name)} 님입니다.</p>
+    <h3>그 뒤의 사람들</h3><div class="prose">${R.seats.map(s => `<p>${ROLES[s.sid].ep[s.choice]}</p>`).join("")}</div>
+    <h3>목표 점수</h3><div class="scores">${rows.map(({ s, g, sum }) => `<div class="score ${sum === best ? "best" : ""}"><div class="person">${seatChip(s)}<b>${sum}점</b></div><ul>${g.filter(q => s.sid !== "ksy" || q.p !== 7 || q.ok).map(q => `<li class="${q.ok ? "ok" : "no"}">${q.ok ? "달성" : "실패"} · ${q.t} (${q.p})</li>`).join("")}</ul></div>`).join("")}</div>
+    <h3>그날 밤의 진짜 시간표</h3><ol class="timeline">${TIMELINE.filter(([k]) => k !== "10:30" || R.disposed).map(([a, d, k]) => `<li class="${k ? "key" : ""}"><time>${a}</time><span>${d}</span></li>`).join("")}</ol>
+    ${rateHTML()}<div class="row" style="margin:20px 0 40px"><button class="btn primary" id="again">처음으로</button>${G.ok ? `<button class="btn" id="end-recon">태풍의 눈 통과 재현 보기</button>` : ""}</div></div>`;
+  T.scrollTop = 0; bindRate(`역할극 ${R.seats.length}인`); $("again").onclick = showTitle; if ($("end-recon")) $("end-recon").onclick = () => { T.hidden = true; openRecon(); };
+}
+// QR로 연 휴대폰 화면: 자기 설정서만 보여 준다
+function bookOnly() {
+  const sid = Object.keys(ROLES).find(k => "#" + ROLES[k].book === location.hash); if (!sid) return false;
+  document.body.classList.add("book-only"); $("title").hidden = false; $("title").innerHTML = `<div class="t-wrap" style="max-width:720px">${bookHTML(sid)}<label for="bk-n" class="lbl">내 메모 · 이 휴대폰에만 남는다</label><textarea id="bk-n" class="memo"></textarea></div>`;
+  $("bk-n").value = store.get("mb-note-" + sid) || ""; $("bk-n").oninput = e => store.set("mb-note-" + sid, e.target.value); return true;
+}
+
 /* ---------- 부팅 ---------- */
-init3D();
-showTitle();
+if (!bookOnly()) { init3D(); showTitle(); }
+addEventListener("hashchange", () => { if (/^#book-/.test(location.hash) || document.body.classList.contains("book-only")) location.reload(); });
 if ($("sfx")) { $("sfx").onclick = sfxToggle; renderSfxBtn(); }
 renderLog();
 if (document.fonts && G.ok) document.fonts.ready.then(() => { makeLabels(); });
